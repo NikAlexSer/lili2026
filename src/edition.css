@@ -1,0 +1,299 @@
+/* Large-format illustrated pages and locally embedded Cyrillic typography. */
+@media screen {
+  :root{--serif:'Quest Display',Georgia,serif;--book:'Quest Book',Georgia,serif;--hand:'Quest Hand',cursive;--typewriter:'Quest Typewriter','Courier New',monospace;--western:'Quest Western',sans-serif}
+  .shell{max-width:1320px;padding:0 40px}
+  main{padding-top:43px;padding-bottom:64px}
+  h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:0}
+  .brand{font-family:var(--serif);font-size:30px;font-weight:700}
+  .eyebrow{font-size:13px;letter-spacing:2px}
+  .intro{grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:64px;padding-top:12px}
+  .intro-copy{max-width:570px}
+  .intro-copy h1{font-family:var(--serif);font-size:clamp(62px,6.1vw,86px);font-weight:700;letter-spacing:-1.4px;line-height:.98;margin-bottom:32px}
+  .intro-copy h1 em{font-family:var(--serif);font-weight:700;line-height:1.05}
+  .intro-copy .prose{font-family:var(--book);font-size:19px;line-height:1.85;max-width:510px}
+  .intro .btn{font-size:17px;min-width:280px;min-height:58px;margin-top:21px}
+  .atlas-cover{max-width:550px;width:100%}
+  .atlas-bookplate{padding:22px 12px 18px}
+  .atlas-bookplate strong{font-family:var(--serif);font-size:32px;font-weight:700}
+  .atlas-bookplate>span{font-size:10px}
+  .worlds{margin-top:52px;padding-top:28px;gap:24px}
+  .world-thumb{width:76px;height:88px}
+  .world small{font-size:11px}
+  .world span{font-family:var(--serif);font-size:27px;font-weight:700}
+  .world .world-desc{font-family:var(--book);font-size:13px;font-weight:400;line-height:1.5}
+
+  .puzzle{max-width:1240px}
+  .chapter-label{margin-bottom:24px;font-size:13px;letter-spacing:2.1px}
+  .chapter-layout{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:40px;align-items:start}
+  .chapter-artwork{position:sticky;top:26px;min-width:0}
+  .large-artwork{min-width:0;width:100%}
+  .large-artwork .chapter-scene.has-portrait{height:auto;aspect-ratio:auto;display:flex;flex-direction:column;overflow:visible;border:1px solid #d8bf8466;border-radius:5px;background:var(--panel);box-shadow:0 20px 55px #0004}
+  .large-artwork .chapter-scene.has-portrait>.atlas-scene,.large-artwork .chapter-scene.has-portrait>.scene-shade,.large-artwork .chapter-scene.has-portrait>.scene-coordinate{display:none}
+  .large-artwork .chapter-person,.reward-scene.large-artwork .chapter-person,.island-illustration.large-artwork .chapter-person{position:relative;inset:auto;order:0;transform:none;width:100%;max-width:none;aspect-ratio:4/5;margin:0;border:8px solid var(--paper);border-bottom-width:7px;box-shadow:none;overflow:hidden;background:var(--paper)}
+  .large-artwork .chapter-person>svg{display:block;width:100%;height:auto;aspect-ratio:4/5}
+  .large-artwork .has-portrait .scene-caption{position:relative;inset:auto;order:1;max-width:none;padding:21px 25px 25px;background:var(--panel)}
+  .large-artwork .has-portrait .scene-caption>span{font-size:11px;letter-spacing:2px;color:var(--accent);line-height:1.5;margin-bottom:8px}
+  .large-artwork .has-portrait .scene-caption>strong{font-family:var(--serif);font-size:39px;font-weight:700;line-height:1.05;color:var(--ink);letter-spacing:0}
+  .large-artwork .chapter-scene:not(.has-portrait){height:400px;border:1px solid #d8bf8466;border-radius:5px}
+
+  .chapter-layout>.puzzle-card{position:relative;border:1px solid #af936470;border-radius:3px;padding:39px 43px 32px;overflow:visible;box-shadow:0 24px 60px #0003,inset 0 0 65px #ae8b3812}
+  .puzzle-card .puzzle-heading{padding-bottom:20px;margin-bottom:28px;border-bottom:1px solid #826a4533}
+  .puzzle-heading .eyebrow{font-size:12px;line-height:1.5}
+  .puzzle-heading .seal{width:49px;height:49px}
+  .puzzle-heading .seal>svg{width:27px;height:27px}
+  .puzzle-heading .dispatch-stamp{font-family:var(--typewriter);font-size:10px;letter-spacing:1px;padding:7px 8px;line-height:1.4}
+  .puzzle h1{font-family:var(--serif);font-size:47px;font-weight:700;line-height:1.08;margin:0 0 29px;letter-spacing:0;overflow-wrap:break-word}
+  .puzzle-card .story-text{font-family:var(--book);font-size:21px;line-height:1.85;color:var(--paper-ink);font-style:normal}
+  .puzzle-card .instruction{font-size:15px;line-height:1.7;margin:32px 0 15px;color:var(--paper-muted)}
+  .puzzle-card .code-row{gap:12px}
+  .puzzle-card .code-row input{min-height:60px;font-family:var(--typewriter);font-size:29px;letter-spacing:8px;border-radius:3px;background:#fffaf0a6}
+  .puzzle-card .code-row .btn{font-size:16px;min-height:60px;border-radius:3px;padding:14px 21px}
+  .puzzle-card .hint-box{margin-top:21px;padding-top:14px}
+  .puzzle-card .hint-box .btn{font-size:15px;min-height:44px}
+  .puzzle-card .hint-box p{font-family:var(--book);font-size:16px;line-height:1.65}
+  .puzzle-card .notice{font-size:16px;line-height:1.6}
+
+  /* Chapter I: an illuminated page, warm fibers and darkened parchment edges. */
+  body[data-theme=castle] .puzzle-card{background-color:#f0dfb9;background-image:radial-gradient(ellipse at 0 0,#a0703430,transparent 43%),radial-gradient(ellipse at 100% 100%,#9b692526,transparent 48%),linear-gradient(105deg,#fff7da55,transparent 45%,#b1945220),repeating-linear-gradient(0deg,#785b1a03 0,#785b1a03 1px,transparent 1px,transparent 4px)}
+  body[data-theme=castle] .puzzle-card:before{content:'';position:absolute;inset:11px;border:1px solid #9b7b3b2b;pointer-events:none}
+  body[data-theme=castle] .story-text:first-letter{float:left;font-family:var(--serif);font-weight:700;font-size:66px;line-height:.9;color:#826133;padding:4px 10px 0 0}
+  body[data-theme=castle] .puzzle-heading .seal{border:1px double #a4864a;background:#d4b67924;box-shadow:0 0 0 3px #b2965b12}
+
+  /* Chapter II: a typewritten dossier on manila folder stock. */
+  body[data-theme=heist] .puzzle-card{padding-left:58px;background-color:#e6d6b5;background-image:radial-gradient(circle at 18px 70px,#67503855 0 4px,#bdad8b66 5px,transparent 6px),radial-gradient(circle at 18px 250px,#67503855 0 4px,#bdad8b66 5px,transparent 6px),radial-gradient(circle at 18px 430px,#67503855 0 4px,#bdad8b66 5px,transparent 6px),linear-gradient(90deg,#af92593d,transparent 40px),linear-gradient(0deg,transparent 49.8%,#8a703125 50%,transparent 50.2%),repeating-linear-gradient(0deg,#68542a06 0,#68542a06 1px,transparent 1px,transparent 5px)}
+  body[data-theme=heist] .puzzle-card:before{content:'';position:absolute;top:-13px;left:28px;width:138px;height:13px;background:#cfb78a;border:1px solid #af936470;border-bottom:0;border-radius:5px 10px 0 0}
+  body[data-theme=heist] .puzzle h1{font-family:var(--western);font-size:46px;line-height:1.2;letter-spacing:.4px;text-transform:uppercase}
+  body[data-theme=heist] .puzzle-card .story-text{font-family:var(--typewriter);font-size:18px;line-height:1.85;letter-spacing:0}
+  body[data-theme=heist] .dispatch-stamp{color:#884535;border-color:#88453588;border-width:2px;transform:rotate(-7deg)}
+  body[data-theme=heist] .large-artwork .scene-caption>strong{font-family:var(--western);font-size:37px;letter-spacing:.4px}
+
+  /* Chapter III: a folded letter with lilac ink, hand lettering and a wax seal. */
+  body[data-theme=magic] .puzzle-card{background-color:#f4ede2;background-image:radial-gradient(ellipse at 100% 0,#afa0bd26,transparent 50%),radial-gradient(ellipse at 0 100%,#c2a27e21,transparent 43%),linear-gradient(180deg,transparent 48%,#a18c7921 49%,#fff8e9a6 49.5%,transparent 50%),repeating-linear-gradient(90deg,#75618e03 0,#75618e03 1px,transparent 1px,transparent 5px);border-color:#b7a18c88}
+  body[data-theme=magic] .puzzle-card:before{content:'';position:absolute;right:-1px;top:-1px;width:32px;height:32px;background:linear-gradient(225deg,#a99aae 49%,#e6dacb 50%,#d8c9b4 52%,transparent 53%);pointer-events:none}
+  body[data-theme=magic] .puzzle-card:after{content:'✦';position:absolute;right:24px;top:-17px;width:51px;height:51px;border-radius:50%;display:grid;place-items:center;background:#604864;color:#d6bea1;border:3px double #9e7d9866;font-size:28px;line-height:1;box-shadow:1px 4px 9px #46323d44;pointer-events:none}
+  body[data-theme=magic] .puzzle h1{font-family:var(--serif);font-style:italic;font-size:47px;line-height:1.15;color:#51415a}
+  body[data-theme=magic] .puzzle-card .story-text{font-family:var(--hand);font-size:29px;line-height:1.5;color:#514358;letter-spacing:.15px;font-style:normal}
+  body[data-theme=magic] .large-artwork .scene-caption>strong{font-style:italic}
+
+  /* Chapter IV: explorer's gridded notebook with faint cartographic marks. */
+  body[data-theme=island] .puzzle-card{background-color:#e8edda;background-image:linear-gradient(#437c6411 1px,transparent 1px),linear-gradient(90deg,#437c6411 1px,transparent 1px),radial-gradient(ellipse at 100% 100%,#9eaf7733,transparent 54%);background-size:38px 38px,38px 38px,100% 100%;border-color:#8b9b6d88}
+  body[data-theme=island] .puzzle-card:before{content:'✧';position:absolute;right:22px;bottom:24px;color:#3b725e0f;font-size:160px;line-height:1;pointer-events:none}
+  body[data-theme=island] .puzzle h1{color:#294f42}
+  body[data-theme=island] .puzzle-card .story-text{color:#2f5144}
+
+  .reward.reward-with-art{max-width:1240px;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:58px;align-items:center;text-align:left}
+  .reward-with-art .reward-scene{margin:0;max-width:none;width:100%}
+  .reward-with-art .reward-text{max-width:670px;padding:20px 0}
+  .reward-with-art .reward-medal{margin:24px 0 32px;width:105px;height:105px}
+  .reward-with-art h1{font-family:var(--serif);font-size:53px;font-weight:700;line-height:1.02;margin:15px 0 25px;max-width:none}
+  .reward-with-art .prose{font-family:var(--book);font-size:21px;line-height:1.85;margin-left:0;max-width:630px}
+  .reward-with-art .transition-note{font-family:var(--hand);font-size:29px;line-height:1.4;color:var(--accent);margin:27px 0;max-width:620px}
+  .reward-with-art .gift-label{font-size:14px;padding:9px 14px;letter-spacing:.2px}
+  .reward .btn{font-size:17px;padding:16px 30px;min-height:58px}
+  .reward.reward-wanted{max-width:1240px;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:55px}
+  .reward-wanted .wanted-side{max-width:none;width:100%}
+  .wanted-poster.wanted-complete{max-width:590px;width:100%}
+  .reward-wanted h1{font-family:var(--western);font-size:53px;line-height:1.14;font-weight:700}
+  .reward-wanted .prose{font-family:var(--typewriter);font-size:18px;line-height:1.85}
+  .reward-wanted .transition-note{font-family:var(--hand);font-size:28px;line-height:1.4;color:var(--accent)}
+  .reward-wanted .gift-label{font-size:14px}
+
+  .island{max-width:1240px;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:40px;align-items:start}
+  .island-illustration{position:sticky;top:26px}
+  .island-body{min-width:0}
+  .island-body .island-header h1{font-family:var(--serif);font-size:50px;font-weight:700;margin:0 0 17px}
+  .island-body .island-header>p{font-family:var(--book);font-size:18px;line-height:1.8;max-width:650px}
+  .island-map-frame{max-width:660px;margin-top:29px;padding:32px 15px 25px}
+  .resource-map{max-width:600px;gap:0 10px}
+  .terrain-art{width:102px;height:88px}
+  .tile strong{font-family:var(--serif);font-size:23px;font-weight:700}
+  .tile small{font-size:12px}
+  .tile:nth-child(4),.tile:nth-child(5){margin-top:-28px}
+  .inventory{gap:10px}
+  .stock{font-family:var(--typewriter);font-size:19px;padding:9px 13px}
+  .construction{padding:31px 33px}
+  .construction h2{font-family:var(--serif);font-size:36px;font-weight:700}
+  .construction .build-description{font-family:var(--book);font-size:17px;line-height:1.75}
+  .build-track>div{font-size:14px}
+  .island-body>.instruction,.island-body>.small{font-size:15px;color:#c7d6c6;line-height:1.7}
+
+  .ending{max-width:1200px}
+  .ending h1{font-family:var(--serif);font-size:80px;font-weight:700;line-height:1;letter-spacing:-.5px}
+  .ending-body.has-memory{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin:43px 0 46px;align-items:center}
+  .ending-memory{width:100%;max-width:none;padding:12px 12px 0}
+  .ending-memory figcaption{font-family:var(--hand);font-size:24px;line-height:1.35;padding:18px 15px 20px}
+  .ending-letter{position:relative;text-align:left;background:#efe4d0;padding:36px 35px 31px;border:1px solid #b8a07f;color:#574235;box-shadow:0 12px 35px #0003;transform:rotate(.6deg)}
+  .ending-letter:before{content:'';position:absolute;inset:10px;border:1px solid #9a7d4a2b;pointer-events:none}
+  .ending .ending-letter .prose{font-family:var(--hand);font-size:29px;line-height:1.55;color:#574235;margin:0}
+  .ending .achievement-grid{gap:20px}
+  .achievement strong{font-family:var(--serif);font-size:25px;font-weight:700}
+  .achievement small{font-size:14px}
+  .achievement{padding:23px}
+  .admin h1,.admin h2,.admin h3{font-family:var(--serif);font-weight:700}
+  .admin h1{font-size:53px}
+  .admin h2{font-size:37px}
+
+  @media(max-width:1100px){
+    .chapter-layout{grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:30px}
+    .puzzle h1{font-size:40px}
+    .chapter-layout>.puzzle-card{padding:32px 31px 28px}
+    body[data-theme=heist] .puzzle-card{padding-left:45px}
+    body[data-theme=heist] .puzzle h1{font-size:39px}
+    .puzzle-card .story-text{font-size:20px}
+    body[data-theme=magic] .puzzle-card .story-text{font-size:27px}
+    .puzzle-heading .dispatch-stamp{display:none}
+    .reward.reward-with-art{grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:38px}
+    .reward-with-art h1{font-size:44px}
+    .island{grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:30px}
+    .intro-copy h1{font-size:68px}
+    .world .world-desc{display:none}
+  }
+  @media(max-width:1000px){
+    .shell{padding:0 30px}
+    .chapter-layout,.reward.reward-with-art{display:flex;flex-direction:column;gap:31px;max-width:780px;margin:auto}
+    .chapter-artwork,.reward-with-art .reward-scene{position:static;max-width:520px;margin:0 auto;width:100%}
+    .chapter-layout>.puzzle-card{width:100%;padding:36px 42px 31px}
+    body[data-theme=heist] .chapter-layout>.puzzle-card{padding-left:57px}
+    .puzzle-heading .dispatch-stamp{display:block}
+    .reward-with-art .reward-text{text-align:center;max-width:700px;margin:auto}
+    .reward-with-art .reward-medal{margin:22px auto 31px}
+    .reward-with-art h1{font-size:49px;margin-left:auto;margin-right:auto}
+    .reward-with-art .prose,.reward-with-art .transition-note{margin-left:auto;margin-right:auto}
+    .island{display:block;max-width:780px}
+    .island-illustration{position:static;max-width:520px;margin:0 auto 36px}
+    .island-body .island-header h1{font-size:48px}
+    .island-body .island-header>p{max-width:650px}
+    .reward.reward-wanted{gap:35px}
+    .reward-wanted h1{font-size:44px}
+    .ending-body.has-memory{gap:30px}
+    .ending-letter{padding:30px}
+    .ending .ending-letter .prose{font-size:27px}
+    .intro{gap:35px}
+    .intro-copy h1{font-size:61px}
+    .intro-copy .prose{font-size:17px}
+    .world-thumb{width:60px;height:76px}
+    .world span{font-size:23px}
+  }
+  @media(max-width:700px){
+    .shell{padding:0 20px}
+    main{padding-top:28px;padding-bottom:44px}
+    .brand{font-size:28px}
+    .intro{gap:33px}
+    .intro-copy h1{font-size:62px;line-height:1.01;letter-spacing:-1px;margin:24px 0 27px}
+    .intro-copy .prose{font-size:18px;line-height:1.85;max-width:none}
+    .intro-copy>.eyebrow{font-size:11px;letter-spacing:1.8px}
+    .intro .btn{min-height:58px;min-width:0;width:100%;font-size:16px}
+    .atlas-cover{max-width:480px}
+    .atlas-bookplate strong{font-size:30px}
+    .worlds{margin-top:34px;gap:22px 15px}
+    .world-thumb{width:58px;height:74px}
+    .world span{font-size:24px}
+    .world small{font-size:10px}
+    .chapter-label{font-size:12px;letter-spacing:1.5px;line-height:1.6;margin-bottom:20px}
+    .chapter-layout,.reward.reward-with-art{gap:26px}
+    .chapter-artwork,.reward-with-art .reward-scene,.island-illustration{max-width:520px}
+    .large-artwork .chapter-person,.reward-scene.large-artwork .chapter-person,.island-illustration.large-artwork .chapter-person{width:100%;inset:auto;border-width:7px;aspect-ratio:4/5}
+    .large-artwork .has-portrait .scene-caption{max-width:none;padding:21px 23px 24px}
+    .large-artwork .has-portrait .scene-caption>span{font-size:10px;letter-spacing:1.6px}
+    .large-artwork .has-portrait .scene-caption>strong{font-size:36px;line-height:1.07}
+    body[data-theme=heist] .large-artwork .scene-caption>strong{font-size:33px;line-height:1.2}
+    .chapter-layout>.puzzle-card{padding:30px 25px 26px}
+    body[data-theme=heist] .chapter-layout>.puzzle-card{padding-left:38px;padding-right:24px}
+    .puzzle-card .puzzle-heading{gap:12px;margin-bottom:25px;padding-bottom:19px}
+    .puzzle-heading .seal{width:41px;height:41px}
+    .puzzle-heading .seal>svg{width:25px;height:25px}
+    .puzzle-heading .eyebrow{font-size:10px;letter-spacing:1px}
+    .puzzle-heading .dispatch-stamp{font-size:8px;letter-spacing:.6px;padding:5px 5px}
+    .puzzle h1{font-size:39px;margin-bottom:25px;line-height:1.1}
+    body[data-theme=heist] .puzzle h1{font-size:36px;line-height:1.2}
+    body[data-theme=magic] .puzzle h1{font-size:40px;line-height:1.1}
+    .puzzle-card .story-text{font-size:20px;line-height:1.8}
+    body[data-theme=heist] .puzzle-card .story-text{font-size:17px;line-height:1.85}
+    body[data-theme=magic] .puzzle-card .story-text{font-size:27px;line-height:1.47}
+    .puzzle-card .instruction{font-size:14px;line-height:1.75;margin-top:29px}
+    .puzzle-card .hint-box .btn{font-size:14px}
+    .puzzle-card .hint-box p{font-size:15px}
+    .puzzle-card .notice{font-size:15px}
+    body[data-theme=castle] .story-text:first-letter{font-size:60px}
+    .reward-with-art .reward-text{padding:3px 0}
+    .reward-with-art h1{font-size:45px;line-height:1.03}
+    .reward-with-art .prose{font-size:19px;line-height:1.85}
+    .reward-with-art .transition-note{font-size:28px;line-height:1.4}
+    .reward-with-art .gift-label{font-size:13px}
+    .reward.reward-wanted{display:flex;flex-direction:column;gap:34px}
+    .reward-wanted .wanted-side{width:100%;max-width:none}
+    .wanted-poster.wanted-complete{max-width:520px;width:100%}
+    .reward-wanted h1{font-size:43px}
+    .reward-wanted .prose{font-size:17px}
+    .reward-wanted .transition-note{font-size:27px}
+    .reward-wanted .gift-label{font-size:13px}
+    .island-illustration{margin-bottom:32px}
+    .island-body .island-header h1{font-size:43px}
+    .island-body .island-header>p{font-size:17px;line-height:1.8}
+    .island-map-frame{padding:26px 5px 20px;margin-top:25px}
+    .resource-map{gap:0 4px}
+    .terrain-art{width:79px;height:68px}
+    .tile strong{font-size:19px;line-height:1.2}
+    .tile small{font-size:10px}
+    .tile:nth-child(4),.tile:nth-child(5){margin-top:-19px}
+    .stock{font-size:17px;padding:7px 9px}
+    .inventory{gap:6px}
+    .construction{padding:25px 23px}
+    .construction h2{font-size:31px}
+    .construction .build-description{font-size:16px}
+    .build-track>div{font-size:12px}
+    .ending h1{font-size:60px;line-height:1.02}
+    .ending-body.has-memory{display:flex;flex-direction:column;gap:33px;margin:34px 0 37px}
+    .ending-memory{max-width:520px;width:100%;padding:9px 9px 0}
+    .ending-memory figcaption{font-size:23px;padding:17px 12px 18px}
+    .ending-letter{width:100%;padding:31px 28px;transform:rotate(.3deg)}
+    .ending .ending-letter .prose{font-size:28px;line-height:1.52}
+    .achievement{padding:21px}
+    .achievement strong{font-size:25px}
+    .achievement small{font-size:13px}
+    .admin h1{font-size:43px}
+    .admin h2{font-size:33px}
+  }
+  @media(max-width:560px){
+    .code-row{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+    .code-row .btn{width:100%;min-height:56px}
+    .puzzle-card .code-row input{width:100%;min-height:60px;font-size:30px;letter-spacing:10px}
+    .puzzle-card .code-row .btn{font-size:16px;min-height:56px}
+  }
+  @media(max-width:380px){
+    .shell{padding:0 15px}
+    .intro-copy h1{font-size:55px}
+    .puzzle h1{font-size:36px}
+    .puzzle-heading .dispatch-stamp{display:none}
+    .puzzle-card .story-text{font-size:19px}
+    body[data-theme=heist] .puzzle-card .story-text{font-size:16px}
+    body[data-theme=magic] .puzzle-card .story-text{font-size:26px}
+    .chapter-layout>.puzzle-card{padding:28px 23px 24px}
+    .large-artwork .has-portrait .scene-caption>strong{font-size:33px}
+    .terrain-art{width:68px;height:59px}
+    .tile strong{font-size:18px}
+    .world-thumb{width:48px;height:64px}
+    .world span{font-size:22px}
+    .worlds{gap:18px 11px}
+    .ending h1{font-size:53px}
+    .ending-letter{padding:28px 25px}
+    .ending .ending-letter .prose{font-size:27px}
+  }
+  @media(max-height:820px){.chapter-artwork,.island-illustration{position:static}}
+  /* Keep labels inside the wide center of a hex, including narrow phone screens. */
+  .tile .tile-content{display:block;position:relative;padding:0;height:100%;width:100%}
+  .tile .terrain-art{position:absolute;top:14%;left:50%;transform:translateX(-50%);width:76%;height:46%}
+  .tile strong{position:absolute;top:64%;left:8%;width:84%;margin:0;line-height:1.15}
+  .tile small{display:none}
+  .tile.found strong:after{content:' ✓';font-family:system-ui,sans-serif;font-size:.7em;color:#315d38}
+}
+
+/* An ornamental medieval Cyrillic face for the Carcassonne chapter. */
+@media screen {
+  body[data-theme=castle] .puzzle h1,
+  body[data-theme=castle] .large-artwork .scene-caption>strong,
+  body[data-theme=castle] .reward-with-art h1 {
+    font-family:'Quest Medieval',var(--serif);font-weight:400;font-style:normal;letter-spacing:.1px;line-height:1.2;
+  }
+  body[data-theme=castle] .story-text:first-letter{font-family:'Quest Medieval',var(--serif);font-weight:400}
+}

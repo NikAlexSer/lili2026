@@ -1,0 +1,119 @@
+// DOM-binding unit tests. This harness does not render CSS or replace a real browser check.
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+function fixture(href='http://192.168.1.10:8080/',store=new Map(),publish={}) {
+  const ids=new Map(),events={},windowEvents={};
+  class Element {
+    constructor(id){this.id=id;this.children=[];this.ids=[];this.dataset={};this.value='';this._html='';}
+    set innerHTML(text){
+      for(const id of this.ids){const el=ids.get(id);if(el)el.innerHTML='';ids.delete(id);}this.ids=[];this.children=[];this._html=text;
+      for(const match of String(text).matchAll(/<\w+\s[^>]*?\bid="([^"]+)"[^>]*>/g)) {
+        const el=new Element(match[1]);el.value=/\bvalue="([^"]*)"/.exec(match[0])?.[1]||'';ids.set(el.id,el);this.ids.push(el.id);
+      }
+    }
+    get innerHTML(){return this._html;}
+    append(el){this.children.push(el);}
+    focus(){}select(){}click(){}close(){this.open=false;}showModal(){this.open=true;}
+    getContext(){return {fillStyle:'',fillRect(){}};}
+  }
+  for(const id of ['app','storage-alert','demo-banner','demo-return','chapter-progress','journal-button','journal'])ids.set(id,new Element(id));
+  const document={body:{dataset:{}},querySelector:s=>ids.get(s.slice(1))||null,addEventListener:(n,f)=>events[n]=f,createElement:()=>new Element()};
+  const location=new URL(href);
+  const context={QUEST_PUBLISH_CONFIG:publish,QUEST_VISUAL_ASSETS:{wanted:true,wantedPoster:true,ending:true,endingOriginal:true,portraits:{castle:true,heist:true,magic:true,island:true}},document,location,URL,URLSearchParams,Blob,console,confirm:()=>true,setTimeout:()=>0,localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)},history:{replaceState:(_a,_b,url)=>{location.href=new URL(url,location.href).href;}},fetch:()=>Promise.resolve({ok:false}),window:{scrollTo(){},print(){context.printed=true;},addEventListener:(n,f)=>windowEvents[n]=f}};
+  context.globalThis=context;vm.createContext(context);
+  for(const file of ['content.js','engine.js','qr.js','visuals.js','ui.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,file),'utf8'),context,{filename:file});
+  return {
+    ids,store,context,html:()=>ids.get('app').innerHTML,
+    click:(action,id)=>events.click({target:{closest:()=>({dataset:{action,id}})}}),
+    code:code=>{ids.get('code-input').value=code;events.submit({target:{id:'code-form'},preventDefault(){}});},
+    hash:hash=>{location.hash=hash;windowEvents.hashchange();},
+    state:()=>JSON.parse(store.get(location.search.includes('demo=1')?'birthday-quest-v2-demo':'birthday-quest-v2')||'null')
+  };
+}
+test('UI completes the actual story, preserves rewards and reaches the final letter',()=>{
+  let f=fixture();assert.match(f.html(),/Начать приключение/);
+  f.click('start');assert.match(f.html(),/Затерянное королевство/);
+  f.code('9999');assert.match(f.ids.get('notice').textContent,/Такого кода нет/);assert.equal(f.state().phase,'carc');
+  f.code('1842');f.code('7315');assert.match(f.html(),/Хранительница Каркассона/);
+  f=fixture('http://192.168.1.10:8080/',f.store);assert.match(f.html(),/Хранительница Каркассона/);
+  f.click('continue');f.code('5029');f.code('8961');f.code('2437');f.click('continue');f.code('6148');f.click('continue');
+  assert.match(f.html(),/Неизведанный остров/);assert.equal((f.html().match(/id="notice"/g)||[]).length,1);
+  f.click('resource','wool');assert.match(f.html(),/Шерсть/);f.click('hint','wool');assert.match(f.html(),/полка/);f.code('2085');
+  for(const code of ['3752','9284','4619','7536'])f.code(code);
+  for(const id of ['road','settlement','city'])f.click('build',id);
+  assert.match(f.html(),/Открой новый горизонт/);f.code('9473');assert.match(f.html(),/Catan 3D/);f.click('continue');
+  assert.match(f.html(),/С днём рождения/);assert.equal(f.state().rewards.length,4);
+});
+test('new and legacy QR routes are wired and early links do not skip the quest',()=>{
+  const f=fixture('http://192.168.1.10:8080/#code=1842');assert.equal(f.state().phase,'tower');
+  f.hash('#find=tower');assert.equal(f.state().reward,'badge');
+  f.click('continue');f.hash('#code=9473');assert.equal(f.state().phase,'gta');assert.match(f.ids.get('notice').textContent,/другой части/);
+});
+test('organizer generates 12 spoiler-free cards and blocks printing localhost QR',()=>{
+  const f=fixture('http://localhost:8080/#admin');
+  assert.equal((f.ids.get('print-cards').innerHTML.match(/class="print-card"/g)||[]).length,12);
+  assert.doesNotMatch(f.ids.get('print-cards').innerHTML,/Каркассон|чемодан|штор|серьг|LAAT/);
+  for(const r of [...f.context.QUEST_CONTENT.stages,...f.context.QUEST_CONTENT.resources]) {
+    const canvas=f.ids.get('card-qr-'+r.id).children[0];assert.ok(canvas.width>=100);assert.equal(canvas.width,canvas.height);
+  }
+  f.click('print');assert.notEqual(f.context.printed,true);
+  f.click('numeric');f.click('print');assert.equal(f.context.printed,true);
+});
+test('standalone file and demo mode initialize without a server or shared progress',()=>{
+  const store=new Map();const f=fixture('file:///tmp/quest.html?demo=1',store);f.click('start');
+  assert.ok(store.has('birthday-quest-v2-demo'));assert.equal(store.has('birthday-quest-v2'),false);
+  assert.equal(f.ids.get('demo-return').href,'file:///tmp/quest.html#admin');
+  const other=fixture('file:///tmp/quest.html',store);assert.match(other.html(),/Начать приключение/);
+  other.hash('#admin');assert.match(other.ids.get('print-cards').innerHTML,/numeric-only/);
+});
+test('wanted portrait is revealed at the end of the robbery and hidden in other chapters',()=>{
+  const f=fixture();assert.doesNotMatch(f.html(),/wanted-painting/);
+  f.click('start');f.code('1842');f.code('7315');assert.doesNotMatch(f.html(),/wanted-painting/);
+  f.click('continue');f.code('5029');f.code('8961');assert.doesNotMatch(f.html(),/wanted-painting/);
+  f.code('2437');assert.match(f.html(),/wanted-painting/);assert.match(f.html(),/WANTED/);assert.match(f.html(),/кражу/);
+  f.click('continue');assert.doesNotMatch(f.html(),/wanted-painting/);assert.match(f.html(),/Олливандера/);
+});
+test('design gallery previews every chapter without changing saved progress',()=>{
+  const f=fixture();f.click('start');f.code('1842');
+  const saved=JSON.stringify([...f.store]);
+  for(const id of ['intro','castle','heist','magic','island','wanted','ending']) {
+    f.hash('#design='+id);assert.match(f.html(),/design-preview/);assert.match(f.html(),/inert/);
+    f.click('start');assert.equal(JSON.stringify([...f.store]),saved);
+    if(id==='wanted')assert.match(f.html(),/wanted-painting/);
+    if(id==='island')assert.match(f.html(),/terrain-wood/);
+  }
+  f.hash('');assert.equal(f.state().phase,'tower');assert.match(f.html(),/Тайна башни/);
+});
+test('a design link containing a code still cannot modify progress',()=>{
+  const f=fixture();f.click('start');f.code('1842');const before=JSON.stringify([...f.store]);
+  f.hash('#design=wanted&code=7315');assert.equal(JSON.stringify([...f.store]),before);assert.match(f.html(),/wanted-painting/);
+});
+test('each chapter uses its own portrait and the couple appears only in the epilogue',()=>{
+  const f=fixture();assert.doesNotMatch(f.html(),/ending-painting/);f.click('start');
+  assert.match(f.html(),/portrait-castle/);f.code('1842');assert.match(f.html(),/portrait-castle/);
+  f.code('7315');f.click('continue');assert.match(f.html(),/portrait-heist/);
+  f.code('5029');f.code('8961');f.code('2437');assert.match(f.html(),/wanted-painting/);assert.doesNotMatch(f.html(),/ending-painting/);
+  f.click('continue');assert.match(f.html(),/portrait-magic/);f.code('6148');f.click('continue');assert.match(f.html(),/portrait-island/);
+  f.click('resource','wood');assert.match(f.html(),/portrait-island/);
+  for(const code of ['3752','9284','4619','7536','2085'])f.code(code);
+  for(const id of ['road','settlement','city'])f.click('build',id);
+  assert.match(f.html(),/portrait-island/);f.code('9473');assert.doesNotMatch(f.html(),/ending-painting/);
+  f.click('continue');assert.match(f.html(),/ending-painting/);assert.match(f.html(),/Мой любимый напарник/);assert.match(f.html(),/viewBox="0 0 750 1000"/);
+});
+
+
+test('permanent Pages address overrides a stale local QR base without changing game progress',()=>{
+  const store=new Map([['birthday-quest-base','http://192.168.1.20:8080/']]);
+  const f=fixture('https://nikalexser.github.io/lili2026/#admin',store,{siteUrl:'https://nikalexser.github.io/lili2026/'});
+  assert.equal(f.ids.get('base-url').value,'https://nikalexser.github.io/lili2026/');
+  assert.match(f.html(),/Постоянный адрес сайта/);
+  assert.equal(store.has('birthday-quest-v2'),false);
+});
+test('Pages subdirectory supports all QR links at the permanent root',()=>{
+  const f=fixture('https://nikalexser.github.io/lili2026/#code=1842',new Map(),{siteUrl:'https://nikalexser.github.io/lili2026/'});
+  assert.equal(f.state().phase,'tower');assert.equal(f.context.location.pathname,'/lili2026/');
+  f.hash('#code=7315');assert.equal(f.state().reward,'badge');
+});

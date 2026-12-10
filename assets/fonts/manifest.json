@@ -1,0 +1,60 @@
+{
+  "faces": [
+    {
+      "file": "display-bold.woff",
+      "family": "Quest Display",
+      "weight": 700,
+      "style": "normal",
+      "source_family": "Cormorant Garamond"
+    },
+    {
+      "file": "display-bold-italic.woff",
+      "family": "Quest Display",
+      "weight": 700,
+      "style": "italic",
+      "source_family": "Cormorant Garamond"
+    },
+    {
+      "file": "book-regular.woff",
+      "family": "Quest Book",
+      "weight": 400,
+      "style": "normal",
+      "source_family": "Lora"
+    },
+    {
+      "file": "book-italic.woff",
+      "family": "Quest Book",
+      "weight": 400,
+      "style": "italic",
+      "source_family": "Lora"
+    },
+    {
+      "file": "hand-regular.woff",
+      "family": "Quest Hand",
+      "weight": 400,
+      "style": "normal",
+      "source_family": "Caveat"
+    },
+    {
+      "file": "western-bold.woff",
+      "family": "Quest Western",
+      "weight": 700,
+      "style": "normal",
+      "source_family": "Oswald"
+    },
+    {
+      "file": "typewriter-regular.woff",
+      "family": "Quest Typewriter",
+      "weight": 400,
+      "style": "normal",
+      "source_family": "Liberation Mono"
+    },
+    {
+      "file": "medieval-regular.woff",
+      "family": "Quest Medieval",
+      "weight": 400,
+      "style": "normal",
+      "source_family": "Monomakh"
+    }
+  ]
+}
