@@ -500,8 +500,8 @@ body[data-theme=ending]{--bg:#26212b;--panel:#372c39;--accent:#e8c59c;--glow:#79
     .intro-copy .prose{font-size:17px;line-height:1.75}.intro{gap:26px}.intro .btn{min-height:54px}
     .atlas-bookplate strong{font-size:27px}.world span{font-size:21px}.world-thumb{width:48px;height:62px}
     .chapter-layout,.reward.reward-with-art{gap:22px}
-    .chapter-artwork.large-artwork .chapter-person,.reward-scene.large-artwork .chapter-person,.island-illustration.large-artwork .chapter-person{height:min(88vw,330px);max-height:42vh;max-height:42svh;aspect-ratio:auto;border-width:5px}
-    .large-artwork .chapter-person>svg{width:100%;height:100%;aspect-ratio:auto}
+    .chapter-artwork.large-artwork .chapter-person,.reward-scene.large-artwork .chapter-person,.island-illustration.large-artwork .chapter-person{height:auto;max-height:none;aspect-ratio:auto;border-width:5px}
+    .large-artwork .chapter-person>svg{width:100%;height:auto;aspect-ratio:4/5}
     .large-artwork .has-portrait .scene-caption{padding:16px 18px 19px}.large-artwork .has-portrait .scene-caption>strong{font-size:29px;line-height:1.12}
     .large-artwork .has-portrait .scene-caption>span{font-size:9px;letter-spacing:1.3px;margin-bottom:6px}
     body[data-theme=heist] .large-artwork .scene-caption>strong{font-size:28px}
@@ -547,7 +547,43 @@ body[data-theme=ending]{--bg:#26212b;--panel:#372c39;--accent:#e8c59c;--glow:#79
     *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   }
 }
-@media print{.chapter-passage,.development-map,.keepsake-collection{display:none!important}}
+@media screen {
+  .photo-open{position:relative;display:block;width:100%;height:auto;padding:0;margin:0;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;cursor:zoom-in;overflow:hidden;-webkit-tap-highlight-color:transparent}
+  .photo-open:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}
+  .photo-picture{display:block;width:100%}.photo-picture>svg{display:block;width:100%;height:auto}
+  .chapter-person .photo-picture>svg{aspect-ratio:4/5}
+  .wanted-complete .photo-picture>svg{aspect-ratio:2/3}
+  .ending-memory .photo-picture>svg{aspect-ratio:4/5}.ending-memory.memory-original .photo-picture>svg{aspect-ratio:3/4}
+  .atlas-cover-art .photo-picture>svg{aspect-ratio:1}
+  .large-artwork .chapter-person,.reward-scene.large-artwork .chapter-person,.island-illustration.large-artwork .chapter-person{height:auto;max-height:none;aspect-ratio:auto}
+  .photo-open-label{position:absolute;bottom:12px;right:12px;display:inline-flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid #e8dcc16b;border-radius:4px;background:#17251fd6;color:#f6eddb;font:11px/1.3 system-ui,sans-serif;letter-spacing:.25px;pointer-events:none}
+  .photo-open:hover .photo-open-label,.photo-open:focus-visible .photo-open-label{background:#182b24}
+  .photo-open-label>svg{width:16px;height:16px;flex-shrink:0}
+  .photo-viewer{padding:0;border:1px solid #e3c99433;border-radius:6px;background:#111b19;color:#f1e7d2;width:calc(100% - 40px);max-width:1280px;height:calc(100vh - 32px);height:calc(100dvh - 32px);max-height:none;overflow:hidden;box-shadow:0 25px 100px #0008}
+  .photo-viewer[open]{display:flex;flex-direction:column}
+  .photo-viewer::backdrop{background:#040a08eb;backdrop-filter:blur(5px)}
+  body:has(.photo-viewer[open]){overflow:hidden}
+  .photo-toolbar{display:flex;gap:20px;align-items:center;justify-content:space-between;padding:15px 20px;border-bottom:1px solid #e3c99426;flex-shrink:0}
+  .photo-toolbar h2{font:700 25px/1.2 var(--serif);margin:0;min-width:0}
+  .photo-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}
+  .photo-actions button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:8px 13px;background:#ffffff08;border:1px solid #e3c99444;border-radius:4px;color:#f1e7d2;font:13px/1.2 system-ui,sans-serif}
+  .photo-actions button:last-child{font-size:22px;padding:6px 12px}
+  .photo-actions button:hover{background:#ffffff12}.photo-actions button:focus-visible{outline:2px solid #e3c994;outline-offset:2px}
+  .photo-stage{display:flex;align-items:center;justify-content:center;position:relative;flex:1;min-height:0;overflow:auto;padding:12px;overscroll-behavior:contain}
+  .photo-stage>img{display:block;flex-shrink:0;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;user-select:none;-webkit-user-drag:none}
+  .photo-viewer[data-zoomed=true] .photo-stage{display:block}
+  .photo-viewer[data-zoomed=true] .photo-stage>img{width:200%;height:auto;max-width:none;max-height:none;cursor:zoom-out}
+  .photo-viewer-note{flex-shrink:0;font:11px/1.4 system-ui,sans-serif;text-align:center;color:#c1b9a7;margin:0;padding:6px 16px 12px}
+  @media(max-width:700px){
+    .photo-viewer{width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;border:0;border-radius:0}
+    .photo-toolbar{gap:10px;padding:12px max(12px,env(safe-area-inset-right)) 12px max(14px,env(safe-area-inset-left))}
+    .photo-toolbar h2{font-size:21px}.photo-actions{gap:6px}.photo-actions button{padding:8px 10px;font-size:12px}
+    .photo-stage{padding:8px}.photo-viewer-note{padding-bottom:max(12px,env(safe-area-inset-bottom));font-size:10px}
+    .photo-open-label{bottom:10px;right:10px;font-size:10px;padding:7px 9px}
+  }
+  @media(max-height:500px){.photo-toolbar{padding-top:8px;padding-bottom:8px}.photo-toolbar h2{font-size:21px}.photo-viewer-note{display:none}}
+}
+@media print{.chapter-passage,.development-map,.keepsake-collection,.photo-viewer,.photo-open-label{display:none!important}}
 </style>
 </head>
 <body>
@@ -565,6 +601,11 @@ body[data-theme=ending]{--bg:#26212b;--panel:#372c39;--accent:#e8c59c;--glow:#79
 </div>
 <dialog id="journal" aria-label="Дневник приключения"></dialog>
 <dialog id="chapter-passage" class="chapter-passage" aria-labelledby="passage-title"></dialog>
+<dialog id="photo-viewer" class="photo-viewer" aria-labelledby="photo-title">
+<div class="photo-toolbar"><h2 id="photo-title"></h2><div class="photo-actions"><button type="button" id="photo-zoom-button" data-action="zoom-photo" aria-pressed="false">Увеличить</button><button type="button" data-action="close-photo" aria-label="Закрыть фотографию" autofocus>✕</button></div></div>
+<div id="photo-stage" class="photo-stage"></div>
+<p class="photo-viewer-note">Нажми на фото, чтобы рассмотреть детали</p>
+</dialog>
 <script>globalThis.QUEST_CONTENT = {
   "title": "Четыре мира и одна волшебница",
   "stages": [
@@ -2164,16 +2205,28 @@ module.exports = QRCode;
 <script>(function (root) {
   'use strict';
   const views = {all:'0 0 1000 1000',castle:'0 0 500 500',heist:'500 0 500 500',magic:'0 500 500 500',island:'500 500 500 500'};
+  const photos = {
+    castle:{id:'portrait-castle',title:'Камень и тайна'},
+    heist:{id:'portrait-heist',title:'Дело особой важности'},
+    magic:{id:'portrait-magic',title:'Палочка выбирает'},
+    island:{id:'portrait-island',title:'За новым горизонтом'},
+    wanted:{id:'wanted-painting',title:'Разыскивается за кражу моего сердечка'},
+    ending:{id:'ending-painting',title:'Наши совместные приключения'},
+    atlas:{id:'atlas-painting',title:'Атлас наших приключений'}
+  };
+  function photoButton(key,content) {
+    return `<button type="button" class="photo-open" data-action="open-photo" data-photo="${key}" aria-label="Открыть фотографию: ${photos[key].title}"><span class="photo-picture">${content}</span><span class="photo-open-label" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6M3 3l7 7m11-7-7 7M3 21l7-7m11 7-7-7"/></svg>Открыть</span></button>`;
+  }
   function atlas(world='all',className='') {
     return `<svg class="atlas-scene ${className}" viewBox="${views[world] || views.all}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#atlas-painting"/></svg>`;
   }
   function ornament() {return '<span class="flourish" aria-hidden="true"><i></i>✦<i></i></span>';}
   function cover() {
-    return `<div class="atlas-cover"><div class="cover-corner corner-tl"></div><div class="cover-corner corner-tr"></div><div class="cover-corner corner-bl"></div><div class="cover-corner corner-br"></div><div class="atlas-cover-art">${atlas()}</div><div class="atlas-bookplate"><span>ATLAS OF OUR ADVENTURES</span><strong>Атлас наших приключений</strong>${ornament()}</div><div class="book-ribbon" aria-hidden="true"></div></div>`;
+    return `<div class="atlas-cover"><div class="cover-corner corner-tl"></div><div class="cover-corner corner-tr"></div><div class="cover-corner corner-bl"></div><div class="cover-corner corner-br"></div><div class="atlas-cover-art">${photoButton('atlas',atlas())}</div><div class="atlas-bookplate"><span>ATLAS OF OUR ADVENTURES</span><strong>Атлас наших приключений</strong>${ornament()}</div><div class="book-ribbon" aria-hidden="true"></div></div>`;
   }
   function banner(world,title,label) {
     const hasPortrait=!!root.QUEST_VISUAL_ASSETS?.portraits?.[world];
-    const portrait=hasPortrait?`<div class="chapter-person"><svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Именинница в образе героини главы"><use href="#portrait-${world}"/></svg></div>`:'';
+    const portrait=hasPortrait?`<div class="chapter-person">${photoButton(world,`<svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Именинница в образе героини главы"><use href="#portrait-${world}"/></svg>`)}</div>`:'';
     return `<div class="chapter-scene scene-${world} ${hasPortrait?'has-portrait':''}">${atlas(world)}<div class="scene-shade"></div><div class="scene-caption"><span>${label}</span><strong>${title}</strong></div>${portrait}<span class="scene-coordinate" aria-hidden="true">✦</span></div>`;
   }
   function resource(id,small=false) {
@@ -2187,16 +2240,16 @@ module.exports = QRCode;
     return `<svg class="terrain-art ${small?'terrain-art-small':''}" viewBox="0 0 100 90" aria-hidden="true">${scene}</svg>`;
   }
   function wanted(portraitAvailable=false) {
-    if (portraitAvailable && root.QUEST_VISUAL_ASSETS?.wantedPoster) return '<div class="wanted-poster wanted-complete"><svg viewBox="0 0 800 1200" role="img" aria-label="WANTED. Разыскивается за кражу моего сердечка. Награда: 1 000 000 поцелуев и все наши будущие приключения."><use href="#wanted-painting"/></svg></div>';
-    const portrait=portraitAvailable?'<svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Именинница на шуточном плакате розыска"><use href="#wanted-painting"/></svg>':'<svg viewBox="0 0 180 210" aria-hidden="true"><path d="M29 199q1-41 45-47h32q45 6 45 47" fill="#65503a"/><ellipse cx="90" cy="105" rx="34" ry="45" fill="#6f5941"/><path d="M48 82q3-38 42-38t42 38l-17-11-19 7-25-3Z" fill="#493c2e"/><path d="M37 73h108l-12 12H47Z" fill="#493c2e"/><path d="m62 46 10-24h39l8 24Z" fill="#493c2e"/></svg>';
+    if (portraitAvailable && root.QUEST_VISUAL_ASSETS?.wantedPoster) return `<div class="wanted-poster wanted-complete">${photoButton('wanted','<svg viewBox="0 0 800 1200" role="img" aria-label="WANTED. Разыскивается за кражу моего сердечка. Награда: 1 000 000 поцелуев и все наши будущие приключения."><use href="#wanted-painting"/></svg>')}</div>`;
+    const portrait=portraitAvailable?photoButton('wanted','<svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Именинница на шуточном плакате розыска"><use href="#wanted-painting"/></svg>'):'<svg viewBox="0 0 180 210" aria-hidden="true"><path d="M29 199q1-41 45-47h32q45 6 45 47" fill="#65503a"/><ellipse cx="90" cy="105" rx="34" ry="45" fill="#6f5941"/><path d="M48 82q3-38 42-38t42 38l-17-11-19 7-25-3Z" fill="#493c2e"/><path d="M37 73h108l-12 12H47Z" fill="#493c2e"/><path d="m62 46 10-24h39l8 24Z" fill="#493c2e"/></svg>';
     return `<div class="wanted-poster"><span class="wanted-kicker">DEADWOOD · SPECIAL NOTICE</span><h2>WANTED</h2><p class="wanted-subtitle">Разыскивается</p><div class="wanted-portrait ${portraitAvailable?'':'portrait-empty'}">${portrait}</div><div class="wanted-star" aria-hidden="true">✦ ✦ ✦</div><h3>За кражу<br>моего сердечка</h3><p class="wanted-reward">НАГРАДА</p><strong class="wanted-bounty">1 000 000 поцелуев</strong><div class="wanted-signature">И все наши будущие приключения</div></div>`;
   }
   function finale() {
     if (!root.QUEST_VISUAL_ASSETS?.ending) return '';
     const original=!!root.QUEST_VISUAL_ASSETS.endingOriginal;
-    return `<figure class="ending-memory ${original?'memory-original':''}"><svg viewBox="0 0 ${original?'750':'800'} 1000" role="img" aria-label="Наши совместные приключения: исходная фотография пары после соревнования по стрельбе из лука"><use href="#ending-painting"/></svg><figcaption>Мой любимый напарник по приключениям</figcaption></figure>`;
+    return `<figure class="ending-memory ${original?'memory-original':''}">${photoButton('ending',`<svg viewBox="0 0 ${original?'750':'800'} 1000" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Наши совместные приключения: исходная фотография пары после соревнования по стрельбе из лука"><use href="#ending-painting"/></svg>`)}<figcaption>Мой любимый напарник по приключениям</figcaption></figure>`;
   }
-  root.QuestVisual={atlas,ornament,cover,banner,resource,wanted,finale};
+  root.QuestVisual={atlas,ornament,cover,banner,resource,wanted,finale,photos};
 })(globalThis);
 </script>
 <script>(function (root) {
@@ -2302,6 +2355,37 @@ module.exports = QRCode;
   document.querySelector('#demo-return').href=returnUrl.href;
   const btn = (text, action, cls = '', attrs = '') => `<button type="button" class="btn ${cls}" data-action="${action}" ${attrs}>${text}</button>`;
   function artwork() { return V.cover(); }
+  function lockedPreview(html) {
+    return html.replace(/<(button|input|select|textarea)\b([^>]*)>/g,(markup,tag,attrs)=>
+      /\bdata-action="open-photo"/.test(attrs)?markup:`<${tag} disabled${attrs}>`);
+  }
+  function closePhoto() {
+    const dialog=document.querySelector('#photo-viewer');
+    if (dialog?.open) dialog.close();
+  }
+  function openPhoto(key) {
+    const photo=V.photos[key];
+    if (!photo?.id) return;
+    const source=document.querySelector('#'+photo.id)?.getAttribute('href');
+    if (!source) return;
+    const dialog=document.querySelector('#photo-viewer');
+    document.querySelector('#photo-title').textContent=photo.title;
+    document.querySelector('#photo-stage').innerHTML=`<img id="photo-image" src="${escape(source)}" alt="${escape(photo.title)}" data-action="zoom-photo" decoding="async">`;
+    dialog.dataset.zoomed='false';
+    const zoom=document.querySelector('#photo-zoom-button');
+    zoom.textContent='Увеличить';zoom.setAttribute('aria-pressed','false');
+    if (!dialog.open) dialog.showModal();
+  }
+  function zoomPhoto() {
+    const dialog=document.querySelector('#photo-viewer');
+    if (!dialog?.open) return;
+    const zoomed=dialog.dataset.zoomed!=='true';
+    dialog.dataset.zoomed=String(zoomed);
+    const zoom=document.querySelector('#photo-zoom-button');
+    zoom.textContent=zoomed?'Уместить':'Увеличить';zoom.setAttribute('aria-pressed',String(zoomed));
+    const stage=document.querySelector('#photo-stage');
+    stage.scrollTo?.({left:zoomed?(stage.scrollWidth-stage.clientWidth)/2:0,top:zoomed?(stage.scrollHeight-stage.clientHeight)/2:0,behavior:'instant'});
+  }
   const reducedMotion = () => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   function closePassage() {
     const dialog = document.querySelector('#chapter-passage');
@@ -2440,7 +2524,7 @@ module.exports = QRCode;
     document.querySelector('#journal-button').hidden=true;
     document.querySelector('#chapter-progress').innerHTML='';
     document.title='Оформление приключения';
-    app.innerHTML=`<div class="design-toolbar"><div><span class="eyebrow">Атлас наших приключений</span><p>Просмотр оформления · прогресс квеста не меняется</p></div>${btn('К подготовке','play-admin','secondary')}<div class="design-tabs">${views.map(([id,label])=>`<button type="button" data-action="design-view" data-id="${id}" class="${id===viewTab?'selected':''}" aria-pressed="${id===viewTab}">${label}</button>`).join('')}</div><div class="design-effects">${effects}</div></div><div class="design-preview" inert>${content}</div>`;
+    app.innerHTML=`<div class="design-toolbar"><div><span class="eyebrow">Атлас наших приключений</span><p>Просмотр оформления · прогресс квеста не меняется</p></div>${btn('К подготовке','play-admin','secondary')}<div class="design-tabs">${views.map(([id,label])=>`<button type="button" data-action="design-view" data-id="${id}" class="${id===viewTab?'selected':''}" aria-pressed="${id===viewTab}">${label}</button>`).join('')}</div><div class="design-effects">${effects}</div></div><div class="design-preview" data-readonly="true">${lockedPreview(content)}</div>`;
     if (new URLSearchParams(location.hash.slice(1)).get('transition')==='1' && selectedView!=='intro' && selectedView!=='ending') openPassage(transitionIndex);
   }
   const allCards = () => [...C.stages.slice(0,6), ...C.resources, C.stages[6]];
@@ -2502,8 +2586,12 @@ module.exports = QRCode;
     if (!applyAction({type:'code',code:input.value})) {input.focus();input.select();}
   });
   document.addEventListener('click',event=>{
+    if (event.target.id==='photo-stage' || event.target.id==='photo-viewer') {closePhoto();return;}
     const control=event.target.closest('[data-action]'); if (!control) return;
     const a=control.dataset.action,id=control.dataset.id;
+    if (a==='open-photo') {openPhoto(control.dataset.photo);return;}
+    if (a==='close-photo') {closePhoto();return;}
+    if (a==='zoom-photo') {zoomPhoto();return;}
     if (a==='dismiss-passage') {closePassage();return;}
     if (a==='preview-passage' && location.hash.startsWith('#design')) {openPassage(Number(id));return;}
     if (a==='design-replay' && location.hash.startsWith('#design')) {renderDesign();return;}
@@ -2550,6 +2638,7 @@ module.exports = QRCode;
     } catch {adminNotice('Не удалось прочитать резервную копию квеста.','error');}
   });
   function route() {
+    closePhoto();
     closePassage();
     freshReward=null;freshBuild=null;freshEnding=false;
     const hash=location.hash;

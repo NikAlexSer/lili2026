@@ -52,6 +52,37 @@
   document.querySelector('#demo-return').href=returnUrl.href;
   const btn = (text, action, cls = '', attrs = '') => `<button type="button" class="btn ${cls}" data-action="${action}" ${attrs}>${text}</button>`;
   function artwork() { return V.cover(); }
+  function lockedPreview(html) {
+    return html.replace(/<(button|input|select|textarea)\b([^>]*)>/g,(markup,tag,attrs)=>
+      /\bdata-action="open-photo"/.test(attrs)?markup:`<${tag} disabled${attrs}>`);
+  }
+  function closePhoto() {
+    const dialog=document.querySelector('#photo-viewer');
+    if (dialog?.open) dialog.close();
+  }
+  function openPhoto(key) {
+    const photo=V.photos[key];
+    if (!photo?.id) return;
+    const source=document.querySelector('#'+photo.id)?.getAttribute('href');
+    if (!source) return;
+    const dialog=document.querySelector('#photo-viewer');
+    document.querySelector('#photo-title').textContent=photo.title;
+    document.querySelector('#photo-stage').innerHTML=`<img id="photo-image" src="${escape(source)}" alt="${escape(photo.title)}" data-action="zoom-photo" decoding="async">`;
+    dialog.dataset.zoomed='false';
+    const zoom=document.querySelector('#photo-zoom-button');
+    zoom.textContent='Увеличить';zoom.setAttribute('aria-pressed','false');
+    if (!dialog.open) dialog.showModal();
+  }
+  function zoomPhoto() {
+    const dialog=document.querySelector('#photo-viewer');
+    if (!dialog?.open) return;
+    const zoomed=dialog.dataset.zoomed!=='true';
+    dialog.dataset.zoomed=String(zoomed);
+    const zoom=document.querySelector('#photo-zoom-button');
+    zoom.textContent=zoomed?'Уместить':'Увеличить';zoom.setAttribute('aria-pressed',String(zoomed));
+    const stage=document.querySelector('#photo-stage');
+    stage.scrollTo?.({left:zoomed?(stage.scrollWidth-stage.clientWidth)/2:0,top:zoomed?(stage.scrollHeight-stage.clientHeight)/2:0,behavior:'instant'});
+  }
   const reducedMotion = () => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   function closePassage() {
     const dialog = document.querySelector('#chapter-passage');
@@ -190,7 +221,7 @@
     document.querySelector('#journal-button').hidden=true;
     document.querySelector('#chapter-progress').innerHTML='';
     document.title='Оформление приключения';
-    app.innerHTML=`<div class="design-toolbar"><div><span class="eyebrow">Атлас наших приключений</span><p>Просмотр оформления · прогресс квеста не меняется</p></div>${btn('К подготовке','play-admin','secondary')}<div class="design-tabs">${views.map(([id,label])=>`<button type="button" data-action="design-view" data-id="${id}" class="${id===viewTab?'selected':''}" aria-pressed="${id===viewTab}">${label}</button>`).join('')}</div><div class="design-effects">${effects}</div></div><div class="design-preview" inert>${content}</div>`;
+    app.innerHTML=`<div class="design-toolbar"><div><span class="eyebrow">Атлас наших приключений</span><p>Просмотр оформления · прогресс квеста не меняется</p></div>${btn('К подготовке','play-admin','secondary')}<div class="design-tabs">${views.map(([id,label])=>`<button type="button" data-action="design-view" data-id="${id}" class="${id===viewTab?'selected':''}" aria-pressed="${id===viewTab}">${label}</button>`).join('')}</div><div class="design-effects">${effects}</div></div><div class="design-preview" data-readonly="true">${lockedPreview(content)}</div>`;
     if (new URLSearchParams(location.hash.slice(1)).get('transition')==='1' && selectedView!=='intro' && selectedView!=='ending') openPassage(transitionIndex);
   }
   const allCards = () => [...C.stages.slice(0,6), ...C.resources, C.stages[6]];
@@ -252,8 +283,12 @@
     if (!applyAction({type:'code',code:input.value})) {input.focus();input.select();}
   });
   document.addEventListener('click',event=>{
+    if (event.target.id==='photo-stage' || event.target.id==='photo-viewer') {closePhoto();return;}
     const control=event.target.closest('[data-action]'); if (!control) return;
     const a=control.dataset.action,id=control.dataset.id;
+    if (a==='open-photo') {openPhoto(control.dataset.photo);return;}
+    if (a==='close-photo') {closePhoto();return;}
+    if (a==='zoom-photo') {zoomPhoto();return;}
     if (a==='dismiss-passage') {closePassage();return;}
     if (a==='preview-passage' && location.hash.startsWith('#design')) {openPassage(Number(id));return;}
     if (a==='design-replay' && location.hash.startsWith('#design')) {renderDesign();return;}
@@ -300,6 +335,7 @@
     } catch {adminNotice('Не удалось прочитать резервную копию квеста.','error');}
   });
   function route() {
+    closePhoto();
     closePassage();
     freshReward=null;freshBuild=null;freshEnding=false;
     const hash=location.hash;

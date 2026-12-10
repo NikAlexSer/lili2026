@@ -1,16 +1,28 @@
 (function (root) {
   'use strict';
   const views = {all:'0 0 1000 1000',castle:'0 0 500 500',heist:'500 0 500 500',magic:'0 500 500 500',island:'500 500 500 500'};
+  const photos = {
+    castle:{id:'portrait-castle',title:'Камень и тайна'},
+    heist:{id:'portrait-heist',title:'Дело особой важности'},
+    magic:{id:'portrait-magic',title:'Палочка выбирает'},
+    island:{id:'portrait-island',title:'За новым горизонтом'},
+    wanted:{id:'wanted-painting',title:'Разыскивается за кражу моего сердечка'},
+    ending:{id:'ending-painting',title:'Наши совместные приключения'},
+    atlas:{id:'atlas-painting',title:'Атлас наших приключений'}
+  };
+  function photoButton(key,content) {
+    return `<button type="button" class="photo-open" data-action="open-photo" data-photo="${key}" aria-label="Открыть фотографию: ${photos[key].title}"><span class="photo-picture">${content}</span><span class="photo-open-label" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6M3 3l7 7m11-7-7 7M3 21l7-7m11 7-7-7"/></svg>Открыть</span></button>`;
+  }
   function atlas(world='all',className='') {
     return `<svg class="atlas-scene ${className}" viewBox="${views[world] || views.all}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#atlas-painting"/></svg>`;
   }
   function ornament() {return '<span class="flourish" aria-hidden="true"><i></i>✦<i></i></span>';}
   function cover() {
-    return `<div class="atlas-cover"><div class="cover-corner corner-tl"></div><div class="cover-corner corner-tr"></div><div class="cover-corner corner-bl"></div><div class="cover-corner corner-br"></div><div class="atlas-cover-art">${atlas()}</div><div class="atlas-bookplate"><span>ATLAS OF OUR ADVENTURES</span><strong>Атлас наших приключений</strong>${ornament()}</div><div class="book-ribbon" aria-hidden="true"></div></div>`;
+    return `<div class="atlas-cover"><div class="cover-corner corner-tl"></div><div class="cover-corner corner-tr"></div><div class="cover-corner corner-bl"></div><div class="cover-corner corner-br"></div><div class="atlas-cover-art">${photoButton('atlas',atlas())}</div><div class="atlas-bookplate"><span>ATLAS OF OUR ADVENTURES</span><strong>Атлас наших приключений</strong>${ornament()}</div><div class="book-ribbon" aria-hidden="true"></div></div>`;
   }
   function banner(world,title,label) {
     const hasPortrait=!!root.QUEST_VISUAL_ASSETS?.portraits?.[world];
-    const portrait=hasPortrait?`<div class="chapter-person"><svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Именинница в образе героини главы"><use href="#portrait-${world}"/></svg></div>`:'';
+    const portrait=hasPortrait?`<div class="chapter-person">${photoButton(world,`<svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Именинница в образе героини главы"><use href="#portrait-${world}"/></svg>`)}</div>`:'';
     return `<div class="chapter-scene scene-${world} ${hasPortrait?'has-portrait':''}">${atlas(world)}<div class="scene-shade"></div><div class="scene-caption"><span>${label}</span><strong>${title}</strong></div>${portrait}<span class="scene-coordinate" aria-hidden="true">✦</span></div>`;
   }
   function resource(id,small=false) {
@@ -24,14 +36,14 @@
     return `<svg class="terrain-art ${small?'terrain-art-small':''}" viewBox="0 0 100 90" aria-hidden="true">${scene}</svg>`;
   }
   function wanted(portraitAvailable=false) {
-    if (portraitAvailable && root.QUEST_VISUAL_ASSETS?.wantedPoster) return '<div class="wanted-poster wanted-complete"><svg viewBox="0 0 800 1200" role="img" aria-label="WANTED. Разыскивается за кражу моего сердечка. Награда: 1 000 000 поцелуев и все наши будущие приключения."><use href="#wanted-painting"/></svg></div>';
-    const portrait=portraitAvailable?'<svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Именинница на шуточном плакате розыска"><use href="#wanted-painting"/></svg>':'<svg viewBox="0 0 180 210" aria-hidden="true"><path d="M29 199q1-41 45-47h32q45 6 45 47" fill="#65503a"/><ellipse cx="90" cy="105" rx="34" ry="45" fill="#6f5941"/><path d="M48 82q3-38 42-38t42 38l-17-11-19 7-25-3Z" fill="#493c2e"/><path d="M37 73h108l-12 12H47Z" fill="#493c2e"/><path d="m62 46 10-24h39l8 24Z" fill="#493c2e"/></svg>';
+    if (portraitAvailable && root.QUEST_VISUAL_ASSETS?.wantedPoster) return `<div class="wanted-poster wanted-complete">${photoButton('wanted','<svg viewBox="0 0 800 1200" role="img" aria-label="WANTED. Разыскивается за кражу моего сердечка. Награда: 1 000 000 поцелуев и все наши будущие приключения."><use href="#wanted-painting"/></svg>')}</div>`;
+    const portrait=portraitAvailable?photoButton('wanted','<svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Именинница на шуточном плакате розыска"><use href="#wanted-painting"/></svg>'):'<svg viewBox="0 0 180 210" aria-hidden="true"><path d="M29 199q1-41 45-47h32q45 6 45 47" fill="#65503a"/><ellipse cx="90" cy="105" rx="34" ry="45" fill="#6f5941"/><path d="M48 82q3-38 42-38t42 38l-17-11-19 7-25-3Z" fill="#493c2e"/><path d="M37 73h108l-12 12H47Z" fill="#493c2e"/><path d="m62 46 10-24h39l8 24Z" fill="#493c2e"/></svg>';
     return `<div class="wanted-poster"><span class="wanted-kicker">DEADWOOD · SPECIAL NOTICE</span><h2>WANTED</h2><p class="wanted-subtitle">Разыскивается</p><div class="wanted-portrait ${portraitAvailable?'':'portrait-empty'}">${portrait}</div><div class="wanted-star" aria-hidden="true">✦ ✦ ✦</div><h3>За кражу<br>моего сердечка</h3><p class="wanted-reward">НАГРАДА</p><strong class="wanted-bounty">1 000 000 поцелуев</strong><div class="wanted-signature">И все наши будущие приключения</div></div>`;
   }
   function finale() {
     if (!root.QUEST_VISUAL_ASSETS?.ending) return '';
     const original=!!root.QUEST_VISUAL_ASSETS.endingOriginal;
-    return `<figure class="ending-memory ${original?'memory-original':''}"><svg viewBox="0 0 ${original?'750':'800'} 1000" role="img" aria-label="Наши совместные приключения: исходная фотография пары после соревнования по стрельбе из лука"><use href="#ending-painting"/></svg><figcaption>Мой любимый напарник по приключениям</figcaption></figure>`;
+    return `<figure class="ending-memory ${original?'memory-original':''}">${photoButton('ending',`<svg viewBox="0 0 ${original?'750':'800'} 1000" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Наши совместные приключения: исходная фотография пары после соревнования по стрельбе из лука"><use href="#ending-painting"/></svg>`)}<figcaption>Мой любимый напарник по приключениям</figcaption></figure>`;
   }
-  root.QuestVisual={atlas,ornament,cover,banner,resource,wanted,finale};
+  root.QuestVisual={atlas,ornament,cover,banner,resource,wanted,finale,photos};
 })(globalThis);

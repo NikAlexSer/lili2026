@@ -7,19 +7,22 @@ const vm=require('node:vm');
 function fixture(href='http://192.168.1.10:8080/',store=new Map(),publish={},reduced=false) {
   const ids=new Map(),events={},windowEvents={},timers=new Map();let timerId=0;
   class Element {
-    constructor(id){this.id=id;this.children=[];this.ids=[];this.dataset={};this.value='';this._html='';}
+    constructor(id){this.id=id;this.children=[];this.ids=[];this.dataset={};this.attributes={};this.value='';this._html='';}
     set innerHTML(text){
       for(const id of this.ids){const el=ids.get(id);if(el)el.innerHTML='';ids.delete(id);}this.ids=[];this.children=[];this._html=text;
       for(const match of String(text).matchAll(/<\w+\s[^>]*?\bid="([^"]+)"[^>]*>/g)) {
-        const el=new Element(match[1]);el.value=/\bvalue="([^"]*)"/.exec(match[0])?.[1]||'';ids.set(el.id,el);this.ids.push(el.id);
+        const el=new Element(match[1]);el.value=/\bvalue="([^"]*)"/.exec(match[0])?.[1]||'';for(const a of match[0].matchAll(/([\w-]+)="([^"]*)"/g))el.attributes[a[1]]=a[2];ids.set(el.id,el);this.ids.push(el.id);
       }
     }
     get innerHTML(){return this._html;}
+    setAttribute(name,value){this.attributes[name]=String(value);}
+    getAttribute(name){return this.attributes[name]??null;}
     append(el){this.children.push(el);}
     focus(){}select(){}click(){}close(){this.open=false;}showModal(){this.open=true;}
     getContext(){return {fillStyle:'',fillRect(){}};}
   }
-  for(const id of ['app','storage-alert','demo-banner','demo-return','chapter-progress','journal-button','journal','chapter-passage'])ids.set(id,new Element(id));
+  for(const id of ['app','storage-alert','demo-banner','demo-return','chapter-progress','journal-button','journal','chapter-passage','photo-viewer','photo-stage','photo-title','photo-zoom-button'])ids.set(id,new Element(id));
+  for(const id of ['portrait-castle','portrait-heist','portrait-magic','portrait-island','wanted-painting','ending-painting','atlas-painting']){const image=new Element(id);image.setAttribute('href','./assets/'+id+'.webp');ids.set(id,image);}
   const document={body:{dataset:{}},querySelector:s=>ids.get(s.slice(1))||null,addEventListener:(n,f)=>events[n]=f,createElement:()=>new Element()};
   const location=new URL(href);
   const context={QUEST_PUBLISH_CONFIG:publish,QUEST_VISUAL_ASSETS:{wanted:true,wantedPoster:true,ending:true,endingOriginal:true,portraits:{castle:true,heist:true,magic:true,island:true}},document,location,URL,URLSearchParams,Blob,console,confirm:()=>true,setTimeout:f=>{timers.set(++timerId,f);return timerId;},clearTimeout:id=>timers.delete(id),localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)},history:{replaceState:(_a,_b,url)=>{location.href=new URL(url,location.href).href;}},fetch:()=>Promise.resolve({ok:false}),window:{matchMedia:()=>({matches:reduced}),scrollTo(){},print(){context.printed=true;},addEventListener:(n,f)=>windowEvents[n]=f}};
@@ -28,7 +31,8 @@ function fixture(href='http://192.168.1.10:8080/',store=new Map(),publish={},red
   return {
     ids,store,context,html:()=>ids.get('app').innerHTML,
     flushTimers:()=>{for(const [id,f]of [...timers]){timers.delete(id);f();}},
-    click:(action,id)=>events.click({target:{closest:()=>({dataset:{action,id}})}}),
+    click:(action,id)=>events.click({target:{closest:()=>({dataset:{action,id,photo:id}})}}),
+    backdrop:id=>events.click({target:{id}}),
     code:code=>{ids.get('code-input').value=code;events.submit({target:{id:'code-form'},preventDefault(){}});},
     hash:hash=>{location.hash=hash;windowEvents.hashchange();},
     state:()=>JSON.parse(store.get(location.search.includes('demo=1')?'birthday-quest-v2-demo':'birthday-quest-v2')||'null')
@@ -81,7 +85,7 @@ test('design gallery previews every chapter without changing saved progress',()=
   const f=fixture();f.click('start');f.code('1842');
   const saved=JSON.stringify([...f.store]);
   for(const id of ['intro','castle','heist','magic','island','wanted','ending']) {
-    f.hash('#design='+id);assert.match(f.html(),/design-preview/);assert.match(f.html(),/inert/);
+    f.hash('#design='+id);assert.match(f.html(),/design-preview/);assert.match(f.html(),/data-readonly="true"/);
     f.click('start');assert.equal(JSON.stringify([...f.store]),saved);
     if(id==='wanted')assert.match(f.html(),/wanted-painting/);
     if(id==='island')assert.match(f.html(),/terrain-wood/);
@@ -188,4 +192,29 @@ test('heist clues name the hiding places without naming the unrevealed gift',()=
   f.code('5029');assert.match(f.html(),/Тихий перрон/);assert.doesNotMatch(f.html(),/Кольт|Colt Express|Catan 3D/);
   f.code('8961');assert.doesNotMatch(f.html(),/Кольт|Colt Express|Catan 3D/);
   f.code('2437');assert.match(f.html(),/Colt Express/);
+});
+
+test('photo viewer opens original assets, zooms and closes without changing quest progress',()=>{
+  const f=fixture();f.click('start');f.click('dismiss-passage');const saved=JSON.stringify([...f.store]);
+  f.click('open-photo','castle');assert.equal(f.ids.get('photo-viewer').open,true);
+  assert.equal(f.ids.get('photo-image').getAttribute('src'),'./assets/portrait-castle.webp');
+  assert.equal(f.ids.get('photo-viewer').dataset.zoomed,'false');
+  f.click('zoom-photo');assert.equal(f.ids.get('photo-viewer').dataset.zoomed,'true');
+  assert.equal(f.ids.get('photo-zoom-button').getAttribute('aria-pressed'),'true');
+  f.click('zoom-photo');assert.equal(f.ids.get('photo-viewer').dataset.zoomed,'false');
+  f.click('close-photo');assert.equal(f.ids.get('photo-viewer').open,false);
+  for(const target of ['photo-stage','photo-viewer']){f.click('open-photo','castle');f.backdrop(target);assert.equal(f.ids.get('photo-viewer').open,false);}
+  assert.equal(JSON.stringify([...f.store]),saved);assert.equal(f.state().phase,'carc');
+  f.click('open-photo','missing');assert.equal(f.ids.get('photo-viewer').open,false);
+});
+test('design preview disables game controls while photos remain openable, including the finale',()=>{
+  const f=fixture();f.click('start');f.click('dismiss-passage');const saved=JSON.stringify([...f.store]);
+  f.hash('#design=castle');assert.match(f.html(),/<input disabled/);
+  assert.match(f.html(),/<button type="button" class="photo-open" data-action="open-photo"/);
+  f.click('open-photo','castle');assert.equal(f.ids.get('photo-viewer').open,true);f.click('close-photo');
+  for(const [view,key,asset]of [['wanted','wanted','wanted-painting'],['ending','ending','ending-painting'],['intro','atlas','atlas-painting']]) {
+    f.hash('#design='+view);f.click('open-photo',key);assert.equal(f.ids.get('photo-viewer').open,true);
+    assert.equal(f.ids.get('photo-image').getAttribute('src'),'./assets/'+asset+'.webp');
+  }
+  f.hash('');assert.equal(f.ids.get('photo-viewer').open,false);assert.equal(JSON.stringify([...f.store]),saved);
 });

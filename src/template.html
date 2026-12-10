@@ -27,6 +27,11 @@
 </div>
 <dialog id="journal" aria-label="Дневник приключения"></dialog>
 <dialog id="chapter-passage" class="chapter-passage" aria-labelledby="passage-title"></dialog>
+<dialog id="photo-viewer" class="photo-viewer" aria-labelledby="photo-title">
+<div class="photo-toolbar"><h2 id="photo-title"></h2><div class="photo-actions"><button type="button" id="photo-zoom-button" data-action="zoom-photo" aria-pressed="false">Увеличить</button><button type="button" data-action="close-photo" aria-label="Закрыть фотографию" autofocus>✕</button></div></div>
+<div id="photo-stage" class="photo-stage"></div>
+<p class="photo-viewer-note">Нажми на фото, чтобы рассмотреть детали</p>
+</dialog>
 <script>/* CONTENT */</script>
 <script>/* PUBLISH_CONFIG */</script>
 <script>/* ENGINE */</script>
