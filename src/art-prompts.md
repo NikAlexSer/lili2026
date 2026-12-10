@@ -48,3 +48,17 @@ Use case: identity-preserve, adventure portrait style transfer. EDIT TARGET: sup
 ### Ending: original photograph
 
 The generated couple restyling was rejected because the faces were distorted. It is not included in this package. The finale uses src/assets/ending-memory.png, copied byte-for-byte from the user-provided joint photograph. No face retouching, recoloring, cropping or image generation is applied. Its original 3:4 aspect ratio is maintained; only a CSS frame and caption surround it.
+
+## Episode sheets, December 2026
+
+Four new square 2×2 photographic sheets were generated with the built-in image generation tool. Identity references were the newly supplied original submarine portrait and portrait with glass tubes. Faces keep the same real woman, natural proportions and long dark hair; scenes use coherent costumes and cinematic storybook color. There are no captions, borders or identifiable gifts within the sheets.
+
+- `scenes/castle.jpg`: green embroidered medieval dress; castle gateway and parchment, tower and key, glowing chest on battlements, forest path and lantern.
+- `scenes/heist.jpg`: black period dress and waist corset; telegram in a saloon, quiet railway platform, suitcase in a baggage carriage, train window.
+- `scenes/magic.jpg`: embroidered white blouse and black corset; sealed letter, wand selection, floating constellation, magical glass tubes echoing the new original photo.
+- `scenes/island.jpg`: linen shirt and olive explorer vest; forest and turquoise water, rock and crystal, wheat and wool, harbor overlook.
+
+Each sheet is 1254×1254 pixels, encoded as JPEG at quality 93 for the website. The application uses normalized SVG viewports to frame each photograph without modifying the source pixels. Sheet originals are retained separately from the repository assets.
+
+The seven newly supplied originals are included as proportionally resized web copies in `memories/`. They are never passed through face retouching or generative editing for their original-photo viewer. The source filename mapping is forest = IMG_20230712_145727.jpg; tower = IMG_20230714_152658.jpg; submarine = IMG_20230715_160442.jpg; potions = IMG_20230709_001041.jpg; fountain = IMG_20230707_154636.jpg; lake = IMG_20260721_133041.jpg; mountain = IMG_20260815_115710.jpg.
+

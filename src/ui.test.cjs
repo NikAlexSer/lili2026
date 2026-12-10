@@ -22,10 +22,10 @@ function fixture(href='http://192.168.1.10:8080/',store=new Map(),publish={},red
     getContext(){return {fillStyle:'',fillRect(){}};}
   }
   for(const id of ['app','storage-alert','demo-banner','demo-return','chapter-progress','journal-button','journal','chapter-passage','photo-viewer','photo-stage','photo-title','photo-zoom-button'])ids.set(id,new Element(id));
-  for(const id of ['portrait-castle','portrait-heist','portrait-magic','portrait-island','wanted-painting','ending-painting','atlas-painting']){const image=new Element(id);image.setAttribute('href','./assets/'+id+'.webp');ids.set(id,image);}
+  for(const id of ['portrait-castle','portrait-heist','portrait-magic','portrait-island','wanted-painting','ending-painting','atlas-painting','story-castle','story-heist','story-magic','story-island','memory-forest','memory-tower','memory-submarine','memory-potions','memory-fountain','memory-lake','memory-mountain']){const image=new Element(id);image.setAttribute('href','./assets/'+id+'.webp');ids.set(id,image);}
   const document={body:{dataset:{}},querySelector:s=>ids.get(s.slice(1))||null,addEventListener:(n,f)=>events[n]=f,createElement:()=>new Element()};
   const location=new URL(href);
-  const context={QUEST_PUBLISH_CONFIG:publish,QUEST_VISUAL_ASSETS:{wanted:true,wantedPoster:true,ending:true,endingOriginal:true,portraits:{castle:true,heist:true,magic:true,island:true}},document,location,URL,URLSearchParams,Blob,console,confirm:()=>true,setTimeout:f=>{timers.set(++timerId,f);return timerId;},clearTimeout:id=>timers.delete(id),localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)},history:{replaceState:(_a,_b,url)=>{location.href=new URL(url,location.href).href;}},fetch:()=>Promise.resolve({ok:false}),window:{matchMedia:()=>({matches:reduced}),scrollTo(){},print(){context.printed=true;},addEventListener:(n,f)=>windowEvents[n]=f}};
+  const context={QUEST_PUBLISH_CONFIG:publish,QUEST_VISUAL_ASSETS:{wanted:true,wantedPoster:true,ending:true,endingOriginal:true,portraits:{castle:true,heist:true,magic:true,island:true},story:{castle:true,heist:true,magic:true,island:true},memories:{forest:true,tower:true,submarine:true,potions:true,fountain:true,lake:true,mountain:true}},document,location,URL,URLSearchParams,Blob,console,confirm:()=>true,setTimeout:f=>{timers.set(++timerId,f);return timerId;},clearTimeout:id=>timers.delete(id),localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)},history:{replaceState:(_a,_b,url)=>{location.href=new URL(url,location.href).href;}},fetch:()=>Promise.resolve({ok:false}),window:{matchMedia:()=>({matches:reduced}),scrollTo(){},print(){context.printed=true;},addEventListener:(n,f)=>windowEvents[n]=f}};
   context.globalThis=context;vm.createContext(context);
   for(const file of ['content.js','engine.js','qr.js','visuals.js','moments.js','ui.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,file),'utf8'),context,{filename:file});
   return {
@@ -98,14 +98,14 @@ test('a design link containing a code still cannot modify progress',()=>{
 });
 test('each chapter uses its own portrait and the couple appears only in the epilogue',()=>{
   const f=fixture();assert.doesNotMatch(f.html(),/ending-painting/);f.click('start');
-  assert.match(f.html(),/portrait-castle/);f.code('1842');assert.match(f.html(),/portrait-castle/);
-  f.code('7315');f.click('continue');assert.match(f.html(),/portrait-heist/);
+  assert.match(f.html(),/story-castle/);f.code('1842');assert.match(f.html(),/story-castle/);
+  f.code('7315');f.click('continue');assert.match(f.html(),/story-heist/);
   f.code('5029');f.code('8961');f.code('2437');assert.match(f.html(),/wanted-painting/);assert.doesNotMatch(f.html(),/ending-painting/);
-  f.click('continue');assert.match(f.html(),/portrait-magic/);f.code('6148');f.click('continue');assert.match(f.html(),/portrait-island/);
-  f.click('resource','wood');assert.match(f.html(),/portrait-island/);
+  f.click('continue');assert.match(f.html(),/story-magic/);f.code('6148');f.click('continue');assert.match(f.html(),/portrait-island/);
+  f.click('resource','wood');assert.match(f.html(),/story-island/);
   for(const code of ['3752','9284','4619','7536','2085'])f.code(code);
   for(const id of ['road','settlement','city'])f.click('build',id);
-  assert.match(f.html(),/portrait-island/);f.code('9473');assert.doesNotMatch(f.html(),/ending-painting/);
+  assert.match(f.html(),/story-island/);f.code('9473');assert.doesNotMatch(f.html(),/ending-painting/);
   f.click('continue');assert.match(f.html(),/ending-painting/);assert.match(f.html(),/Мой любимый напарник/);assert.match(f.html(),/viewBox="0 0 750 1000"/);
 });
 
@@ -218,3 +218,39 @@ test('design preview disables game controls while photos remain openable, includ
   }
   f.hash('');assert.equal(f.ids.get('photo-viewer').open,false);assert.equal(JSON.stringify([...f.store]),saved);
 });
+
+test('episodes change with the story and survive reload without moving saved progress',()=>{
+  let f=fixture();f.click('start');f.click('dismiss-passage');
+  assert.match(f.html(),/data-photo="story-carc"/);assert.match(f.html(),/data-photo="memory-forest"/);
+  f.code('1842');assert.match(f.html(),/data-photo="story-tower"/);assert.match(f.html(),/data-photo="memory-tower"/);
+  f=fixture('https://example.test/',f.store);assert.match(f.html(),/data-photo="story-tower"/);
+  f.code('7315');assert.match(f.html(),/data-photo="story-badge"/);f.click('continue');
+  for(const [code,key] of [['5029','depot'],['8961','loot']]) {f.code(code);assert.match(f.html(),new RegExp('data-photo="story-'+key+'"'));}
+  f.code('2437');f.click('continue');assert.match(f.html(),/data-photo="story-wand"/);
+  f.code('6148');assert.match(f.html(),/data-photo="story-stylus"/);
+});
+
+test('episode viewer isolates the selected frame and all seven originals stay openable',()=>{
+  const f=fixture();f.click('start');f.code('1842');const saved=JSON.stringify([...f.store]);
+  f.click('open-photo','story-tower');assert.equal(f.ids.get('photo-viewer').open,true);
+  assert.equal(f.ids.get('photo-image').getAttribute('viewBox'),'500 0 500 500');
+  assert.match(f.ids.get('photo-stage').innerHTML,/<use href="#story-castle"/);
+  f.click('zoom-photo');assert.equal(f.ids.get('photo-viewer').dataset.zoomed,'true');f.click('close-photo');
+  for(const key of ['forest','tower','submarine','potions','fountain','lake','mountain']) {
+    f.click('open-photo','memory-'+key);assert.equal(f.ids.get('photo-viewer').open,true);
+    assert.equal(f.ids.get('photo-image').getAttribute('src'),'./assets/memory-'+key+'.webp');f.click('close-photo');
+  }
+  assert.equal(JSON.stringify([...f.store]),saved);
+});
+
+test('every episode preview is read only and uses the corresponding scene and memory',()=>{
+  const f=fixture();f.click('start');const saved=JSON.stringify([...f.store]);
+  for(const [key,scene] of Object.entries(f.context.QuestVisual.episodes)) {
+    f.hash('#design='+scene.world+'&scene='+key);
+    assert.match(f.html(),new RegExp('data-episode="'+key+'"'));
+    assert.match(f.html(),new RegExp('data-photo="memory-'+scene.memory+'"'));
+    assert.doesNotMatch(f.html(),/<button disabled[^>]*class="scene-memory"/);
+    assert.equal(JSON.stringify([...f.store]),saved);
+  }
+});
+

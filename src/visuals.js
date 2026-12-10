@@ -10,6 +10,43 @@
     ending:{id:'ending-painting',title:'Наши совместные приключения'},
     atlas:{id:'atlas-painting',title:'Атлас наших приключений'}
   };
+  const episodes = {
+    carc:{world:'castle',frame:0,title:'У ворот королевства',memory:'forest'},
+    tower:{world:'castle',frame:1,title:'Тайна старой башни',memory:'tower'},
+    badge:{world:'castle',frame:2,title:'Сокровище королевства',memory:'fountain'},
+    'castle-trail':{world:'castle',frame:3,title:'На лесной тропе',memory:'forest'},
+    gta:{world:'heist',frame:0,title:'Секретное сообщение',memory:'potions'},
+    depot:{world:'heist',frame:1,title:'На тихом перроне',memory:'submarine'},
+    loot:{world:'heist',frame:2,title:'Багаж с секретом',memory:'submarine'},
+    'heist-window':{world:'heist',frame:3,title:'Навстречу приключениям',memory:'submarine'},
+    wand:{world:'magic',frame:0,title:'Письмо для волшебницы',memory:'potions'},
+    stylus:{world:'magic',frame:2,title:'Когда идеи оживают',memory:'fountain'},
+    'magic-wand':{world:'magic',frame:1,title:'Палочка выбирает',memory:'potions'},
+    'magic-potions':{world:'magic',frame:3,title:'Маленькая магия',memory:'potions'},
+    wood:{world:'island',frame:0,title:'Тропа через лес',memory:'forest'},
+    brick:{world:'island',frame:3,title:'У будущего города',memory:'submarine'},
+    ore:{world:'island',frame:1,title:'Сокровища гор',memory:'mountain'},
+    grain:{world:'island',frame:2,title:'Золотые поля',memory:'fountain'},
+    wool:{world:'island',frame:null,title:'У тихой гавани',memory:'lake'},
+    island:{world:'island',frame:null,title:'За новым горизонтом',memory:'lake'},
+    road:{world:'island',frame:0,title:'Первая дорога',memory:'forest'},
+    settlement:{world:'island',frame:2,title:'Место для нашего дома',memory:'lake'},
+    city:{world:'island',frame:3,title:'Наш город на карте',memory:'mountain'},
+    final:{world:'island',frame:1,title:'За последним перевалом',memory:'mountain'},
+    catan:{world:'island',frame:3,title:'Впереди — целый мир',memory:'lake'}
+  };
+  const memories = {
+    forest:'Лесная прогулка',tower:'Башня, увитая зеленью',submarine:'На подлодке',
+    potions:'Маленькая магия',fountain:'Летний день у фонтана',lake:'Бирюзовое озеро',mountain:'Выше облаков'
+  };
+  for (const [key,title] of Object.entries(memories)) {
+    const source=root.QUEST_VISUAL_ASSETS?.memories?.[key];
+    photos['memory-'+key]={id:'memory-'+key,title,src:typeof source==='string'?source:undefined};
+  }
+  for (const [key,scene] of Object.entries(episodes)) {
+    if (scene.frame===null) continue;
+    photos['story-'+key]={id:'story-'+scene.world,title:scene.title,viewBox:`${scene.frame%2*500} ${Math.floor(scene.frame/2)*500} 500 500`};
+  }
   function photoButton(key,content) {
     return `<button type="button" class="photo-open" data-action="open-photo" data-photo="${key}" aria-label="Открыть фотографию: ${photos[key].title}"><span class="photo-picture">${content}</span><span class="photo-open-label" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6M3 3l7 7m11-7-7 7M3 21l7-7m11 7-7-7"/></svg>Открыть</span></button>`;
   }
@@ -20,10 +57,16 @@
   function cover() {
     return `<div class="atlas-cover"><div class="cover-corner corner-tl"></div><div class="cover-corner corner-tr"></div><div class="cover-corner corner-bl"></div><div class="cover-corner corner-br"></div><div class="atlas-cover-art">${photoButton('atlas',atlas())}</div><div class="atlas-bookplate"><span>ATLAS OF OUR ADVENTURES</span><strong>Атлас наших приключений</strong>${ornament()}</div><div class="book-ribbon" aria-hidden="true"></div></div>`;
   }
-  function banner(world,title,label) {
+  function banner(world,title,label,episode) {
+    const scene=episodes[episode];
+    const story=scene && scene.world===world && scene.frame!==null && root.QUEST_VISUAL_ASSETS?.story?.[world];
+    const key=story?'story-'+episode:world;
+    const photo=photos[key];
     const hasPortrait=!!root.QUEST_VISUAL_ASSETS?.portraits?.[world];
-    const portrait=hasPortrait?`<div class="chapter-person">${photoButton(world,`<svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Именинница в образе героини главы"><use href="#portrait-${world}"/></svg>`)}</div>`:'';
-    return `<div class="chapter-scene scene-${world} ${hasPortrait?'has-portrait':''}">${atlas(world)}<div class="scene-shade"></div><div class="scene-caption"><span>${label}</span><strong>${title}</strong></div>${portrait}<span class="scene-coordinate" aria-hidden="true">✦</span></div>`;
+    const portrait=hasPortrait?`<div class="chapter-person ${story?'story-frame':''}">${photoButton(key,`<svg viewBox="${photo.viewBox||'0 0 800 1000'}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${photo.title}"><use href="#${photo.id}"/></svg>`)}</div>`:'';
+    const memory=scene && root.QUEST_VISUAL_ASSETS?.memories?.[scene.memory];
+    const snapshot=memory?`<button type="button" class="scene-memory" data-action="open-photo" data-photo="memory-${scene.memory}"><span class="memory-mark" aria-hidden="true">♡</span><span><small>Из наших настоящих приключений</small><strong>${memories[scene.memory]}</strong></span><span aria-hidden="true">↗</span></button>`:'';
+    return `<div class="chapter-scene scene-${world} ${hasPortrait?'has-portrait':''}" data-episode="${episode||world}">${atlas(world)}<div class="scene-shade"></div><div class="scene-caption"><span>${label}</span><strong>${scene?.title||title}</strong></div>${portrait}<span class="scene-coordinate" aria-hidden="true">✦</span>${snapshot}</div>`;
   }
   function resource(id,small=false) {
     const scene = {
@@ -45,5 +88,6 @@
     const original=!!root.QUEST_VISUAL_ASSETS.endingOriginal;
     return `<figure class="ending-memory ${original?'memory-original':''}">${photoButton('ending',`<svg viewBox="0 0 ${original?'750':'800'} 1000" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Наши совместные приключения: исходная фотография пары после соревнования по стрельбе из лука"><use href="#ending-painting"/></svg>`)}<figcaption>Мой любимый напарник по приключениям</figcaption></figure>`;
   }
-  root.QuestVisual={atlas,ornament,cover,banner,resource,wanted,finale,photos};
+  root.QuestVisual={atlas,ornament,cover,banner,resource,wanted,finale,photos,episodes,memories};
 })(globalThis);
+

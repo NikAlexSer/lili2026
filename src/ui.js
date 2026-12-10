@@ -63,11 +63,13 @@
   function openPhoto(key) {
     const photo=V.photos[key];
     if (!photo?.id) return;
-    const source=document.querySelector('#'+photo.id)?.getAttribute('href');
+    const source=photo.src||document.querySelector('#'+photo.id)?.getAttribute('href');
     if (!source) return;
     const dialog=document.querySelector('#photo-viewer');
     document.querySelector('#photo-title').textContent=photo.title;
-    document.querySelector('#photo-stage').innerHTML=`<img id="photo-image" src="${escape(source)}" alt="${escape(photo.title)}" data-action="zoom-photo" decoding="async">`;
+    document.querySelector('#photo-stage').innerHTML=photo.viewBox
+      ? `<svg id="photo-image" viewBox="${photo.viewBox}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${escape(photo.title)}" data-action="zoom-photo"><use href="#${photo.id}"/></svg>`
+      : `<img id="photo-image" src="${escape(source)}" alt="${escape(photo.title)}" data-action="zoom-photo" decoding="async">`;
     dialog.dataset.zoomed='false';
     const zoom=document.querySelector('#photo-zoom-button');
     zoom.textContent='Увеличить';zoom.setAttribute('aria-pressed','false');
@@ -115,11 +117,11 @@
     return `<section class="screen intro-screen"><div class="intro"><div class="intro-copy"><div class="eyebrow">Посвящается моей любимой</div><h1>Четыре мира.<br><em>Одна волшебница.</em></h1><p class="prose">${escape(C.intro)}</p>${btn('Начать приключение', 'start')}<div class="intro-facts"><span>4 главы</span><span>12 тайников</span><span>В своём темпе</span></div></div>${artwork()}</div><div class="worlds">${C.chapters.map((c,i) => `<div class="world"><div class="world-thumb">${V.atlas(c.theme)}</div><div><small>ГЛАВА ${['I','II','III','IV'][i]}</small><span>${names[i]}</span><span class="world-desc">${desc[i]}</span></div></div>`).join('')}</div></section>`;
   }
 
-  function puzzle(item, resource = false) {
+  function puzzle(item, resource = false, episode = item.id) {
     const c = C.chapters[resource ? 3 : item.chapter];
     const found = resource && state.collected.includes(item.id);
     const stamp=['ЛИЧНОЕ ПОСЛАНИЕ','СЕКРЕТНО','ВОЛШЕБНАЯ ПОЧТА','ЭКСПЕДИЦИЯ'][resource?3:item.chapter];
-    return `<section class="puzzle screen"><div class="chapter-label eyebrow">${escape(c.label)}</div>${resource ? btn('К острову', 'map', 'quiet back-link') : ''}<div class="chapter-layout"><aside class="chapter-artwork large-artwork">${V.banner(c.theme,escape(c.title),resource?'На неизведанных землях':'Атлас наших приключений')}</aside><article class="puzzle-card"><div class="puzzle-heading"><div class="seal">${resource ? V.resource(item.id,true) : icon(stageIcons[item.id],36)}</div><span class="eyebrow">${resource ? 'Поиск припасов' : 'Послание для тебя'}</span><span class="dispatch-stamp">${stamp}</span></div><h1>${escape(item.title)}</h1>${item.id==='final'?M.islandPlan(state.built,freshBuild):''}<p class="story-text">${escape(item.text)}</p>${found ? `<div class="found-seal">${icon('check',18)} Припасы уже найдены: +${item.amount}</div>${btn('Вернуться к острову','map','secondary wide')}${flashMarkup()}` : entry()+hints(item)}</article></div></section>`;
+    return `<section class="puzzle screen"><div class="chapter-label eyebrow">${escape(c.label)}</div>${resource ? btn('К острову', 'map', 'quiet back-link') : ''}<div class="chapter-layout"><aside class="chapter-artwork large-artwork">${V.banner(c.theme,escape(c.title),resource?'На неизведанных землях':'Атлас наших приключений',episode)}</aside><article class="puzzle-card"><div class="puzzle-heading"><div class="seal">${resource ? V.resource(item.id,true) : icon(stageIcons[item.id],36)}</div><span class="eyebrow">${resource ? 'Поиск припасов' : 'Послание для тебя'}</span><span class="dispatch-stamp">${stamp}</span></div><h1>${escape(item.title)}</h1>${item.id==='final'?M.islandPlan(state.built,freshBuild):''}<p class="story-text">${escape(item.text)}</p>${found ? `<div class="found-seal">${icon('check',18)} Припасы уже найдены: +${item.amount}</div>${btn('Вернуться к острову','map','secondary wide')}${flashMarkup()}` : entry()+hints(item)}</article></div></section>`;
   }
 
   function reward(reveal = freshReward) {
@@ -131,12 +133,12 @@
       const hasPortrait=typeof QUEST_VISUAL_ASSETS!=='undefined' && QUEST_VISUAL_ASSETS.wanted;
       return `<section class="reward reward-wanted screen${revealClass}"><div class="wanted-side">${V.wanted(hasPortrait)}</div><div class="reward-copy">${stamp}<div class="eyebrow">Операция завершена</div><div class="gift-label" style="margin-top:18px">Сокровище ${state.rewards.length} из 4 · ${escape(r.gift)}</div><h1>${escape(r.title)}</h1><p class="prose">${escape(r.text)}</p><p class="transition-note">${escape(r.transition)}</p>${btn('Продолжить','continue')}${flashMarkup()}</div></section>`;
     }
-    return `<section class="reward reward-with-art screen${revealClass}"><div class="reward-scene large-artwork">${V.banner(c.theme,escape(c.title),'Ещё одна страница нашей истории')}</div><div class="reward-text">${stamp}<div class="eyebrow">Достижение разблокировано</div><div class="reward-medal">${icon(r.icon,64)}</div><div class="gift-label">Сокровище ${state.rewards.length} из 4 · ${escape(r.gift)}</div><h1>${escape(r.title)}</h1><p class="prose">${escape(r.text)}</p><p class="transition-note">${escape(r.transition)}</p>${btn('Продолжить','continue')}${flashMarkup()}</div></section>`;
+    return `<section class="reward reward-with-art screen${revealClass}"><div class="reward-scene large-artwork">${V.banner(c.theme,escape(c.title),'Ещё одна страница нашей истории',r.id)}</div><div class="reward-text">${stamp}<div class="eyebrow">Достижение разблокировано</div><div class="reward-medal">${icon(r.icon,64)}</div><div class="gift-label">Сокровище ${state.rewards.length} из 4 · ${escape(r.gift)}</div><h1>${escape(r.title)}</h1><p class="prose">${escape(r.text)}</p><p class="transition-note">${escape(r.transition)}</p>${btn('Продолжить','continue')}${flashMarkup()}</div></section>`;
   }
 
   function island(buildEffect = freshBuild) {
     const count = state.collected.length, stock = E.inventory(state), next = C.buildings[state.built.length];
-    return `<section class="island screen"><div class="island-illustration large-artwork">${V.banner('island','За новым горизонтом','Глава IV · Экспедиция')}</div><div class="island-body"><div class="island-header"><h1>Неизведанный остров</h1><p class="muted">Пять ресурсов спрятаны где-то рядом. Выбирай любую землю, читай её загадку и отправляйся на поиски.</p></div><div class="island-map-frame"><div class="resource-map" aria-label="Земли острова">${C.resources.map(r => `<button class="tile terrain-${r.id} ${state.collected.includes(r.id) ? 'found' : ''}" data-action="resource" data-id="${r.id}" aria-label="${r.title}, ${state.collected.includes(r.id) ? 'найдено' : 'исследовать'}"><span class="tile-content">${V.resource(r.id)}<strong>${r.title}</strong><small>${state.collected.includes(r.id) ? '✓ Найдено' : 'Исследовать'}</small></span></button>`).join('')}</div></div><div class="eyebrow" style="text-align:center">Исследовано земель: ${count} / 5</div><div class="inventory" aria-label="Запасы ресурсов">${C.resources.map(r => `<div class="stock" title="${r.title}">${V.resource(r.id,true)}<span class="sr-only">${r.title}: </span>${stock[r.id]}</div>`).join('')}</div>${count === 5 ? flashMarkup() : ''}${M.islandPlan(state.built,buildEffect)}<div class="construction"><div class="build-track">${C.buildings.map(b => `<div class="${state.built.includes(b.id) ? 'done' : ''}">${icon(state.built.includes(b.id) ? 'check' : b.icon,21)}${b.title}</div>`).join('')}</div><h2>${count < 5 ? 'Сначала — припасы' : next?'Построить: '+next.title:'Город построен'}</h2><p class="build-description">${count < 5 ? 'Найди все пять видов ресурсов. Затем проложи дорогу, основай поселение и преврати его в город.' : next?next.text:'Наш остров обрёл свой город. Пора открыть новый горизонт.'}</p>${count === 5 && next ? `<div class="cost">${Object.entries(next.cost).map(([id,n]) => `<span>${V.resource(id,true)} ${n} ${E.resources.get(id).title.toLowerCase()}</span>`).join('')}</div>${btn('Построить '+(next.id==='road'?'дорогу':next.title.toLowerCase()),'build','wide',`data-id="${next.id}"`)}` : '<p class="small muted" style="margin-bottom:0">Одна найденная карточка даёт весь запас своего ресурса.</p>'}</div>${count < 5 ? `<div class="divider"></div><div class="small muted">Уже нашла карточку, но открыта карта?</div>${entry()}` : ''}</div></section>`;
+    return `<section class="island screen"><div class="island-illustration large-artwork">${V.banner('island','За новым горизонтом','Глава IV · Экспедиция',state.built.at(-1)||'island')}</div><div class="island-body"><div class="island-header"><h1>Неизведанный остров</h1><p class="muted">Пять ресурсов спрятаны где-то рядом. Выбирай любую землю, читай её загадку и отправляйся на поиски.</p></div><div class="island-map-frame"><div class="resource-map" aria-label="Земли острова">${C.resources.map(r => `<button class="tile terrain-${r.id} ${state.collected.includes(r.id) ? 'found' : ''}" data-action="resource" data-id="${r.id}" aria-label="${r.title}, ${state.collected.includes(r.id) ? 'найдено' : 'исследовать'}"><span class="tile-content">${V.resource(r.id)}<strong>${r.title}</strong><small>${state.collected.includes(r.id) ? '✓ Найдено' : 'Исследовать'}</small></span></button>`).join('')}</div></div><div class="eyebrow" style="text-align:center">Исследовано земель: ${count} / 5</div><div class="inventory" aria-label="Запасы ресурсов">${C.resources.map(r => `<div class="stock" title="${r.title}">${V.resource(r.id,true)}<span class="sr-only">${r.title}: </span>${stock[r.id]}</div>`).join('')}</div>${count === 5 ? flashMarkup() : ''}${M.islandPlan(state.built,buildEffect)}<div class="construction"><div class="build-track">${C.buildings.map(b => `<div class="${state.built.includes(b.id) ? 'done' : ''}">${icon(state.built.includes(b.id) ? 'check' : b.icon,21)}${b.title}</div>`).join('')}</div><h2>${count < 5 ? 'Сначала — припасы' : next?'Построить: '+next.title:'Город построен'}</h2><p class="build-description">${count < 5 ? 'Найди все пять видов ресурсов. Затем проложи дорогу, основай поселение и преврати его в город.' : next?next.text:'Наш остров обрёл свой город. Пора открыть новый горизонт.'}</p>${count === 5 && next ? `<div class="cost">${Object.entries(next.cost).map(([id,n]) => `<span>${V.resource(id,true)} ${n} ${E.resources.get(id).title.toLowerCase()}</span>`).join('')}</div>${btn('Построить '+(next.id==='road'?'дорогу':next.title.toLowerCase()),'build','wide',`data-id="${next.id}"`)}` : '<p class="small muted" style="margin-bottom:0">Одна найденная карточка даёт весь запас своего ресурса.</p>'}</div>${count < 5 ? `<div class="divider"></div><div class="small muted">Уже нашла карточку, но открыта карта?</div>${entry()}` : ''}</div></section>`;
   }
 
   function achievements(locked = false) {
@@ -195,7 +197,9 @@
     } catch { return null; }
   }
   function renderDesign() {
-    const selectedView=new URLSearchParams(location.hash.slice(1)).get('design') || 'intro';
+    const previewParams=new URLSearchParams(location.hash.slice(1));
+    const selectedView=previewParams.get('design') || 'intro';
+    const sceneKey=previewParams.get('scene');
     const views=[['intro','Начало'],['castle','Королевство'],['heist','Ограбление'],['magic','Магия'],['island','Остров'],['gift','Награда'],['wanted','WANTED'],['ending','Финал']];
     const liveState=state;
     state=E.initial();state.phase='carc';
@@ -213,15 +217,27 @@
     else if (selectedView==='wanted') {state.phase='wand';state.rewards=['badge','colt'];state.reward='colt';theme='heist';content=reward('colt');}
     else if (selectedView==='ending') {state.phase='epilogue';state.rewards=C.rewards.map(x=>x.id);theme='ending';content=ending();}
     else {state.phase='intro';content=intro();}
+    const scene=V.episodes[sceneKey];
+    if (scene && scene.world===theme && selectedView!=='intro' && selectedView!=='ending') {
+      const item=E.stages.get(sceneKey), resource=E.resources.get(sceneKey);
+      const gift=C.rewards.find(r=>r.id===sceneKey);
+      if (gift) {state.reward=gift.id;state.rewards=C.rewards.slice(0,C.rewards.indexOf(gift)+1).map(r=>r.id);content=reward(null);}
+      else if (resource) content=puzzle(resource,true);
+      else if (item) {if(sceneKey==='final')state.built=C.buildings.map(b=>b.id);content=puzzle(item);}
+      else if (C.buildings.some(b=>b.id===sceneKey)) {state.built=C.buildings.slice(0,C.buildings.findIndex(b=>b.id===sceneKey)+1).map(b=>b.id);content=island();}
+      else if(sceneKey==='island') content=island();
+      else content=puzzle(E.stages.get(theme==='castle'?'carc':theme==='heist'?'gta':'wand'),false,sceneKey);
+    }
     state=liveState;
     const viewTab=selectedView.startsWith('island')?'island':selectedView;
     const transitionIndex=C.chapters.findIndex(c=>c.theme===theme);
     const effects=(selectedView!=='intro' && selectedView!=='ending'?btn('Показать переход главы','preview-passage','secondary',`data-id="${transitionIndex}"`):'')+(['gift','wanted'].includes(selectedView)?btn('Повторить появление награды','design-replay','secondary'):'')+(viewTab==='island'?C.buildings.map(b=>btn(b.title,'design-view','secondary',`data-id="island-${b.id}"`)).join(''):'');
+    const episodeLinks=selectedView==='intro'||selectedView==='ending'?'':Object.entries(V.episodes).filter(([,s])=>s.world===theme).map(([key,s])=>btn(s.title,'design-episode','secondary'+(sceneKey===key?' selected':''),`data-id="${key}"`)).join('');
     document.body.dataset.theme=theme;document.body.dataset.page='design';
     document.querySelector('#journal-button').hidden=true;
     document.querySelector('#chapter-progress').innerHTML='';
     document.title='Оформление приключения';
-    app.innerHTML=`<div class="design-toolbar"><div><span class="eyebrow">Атлас наших приключений</span><p>Просмотр оформления · прогресс квеста не меняется</p></div>${btn('К подготовке','play-admin','secondary')}<div class="design-tabs">${views.map(([id,label])=>`<button type="button" data-action="design-view" data-id="${id}" class="${id===viewTab?'selected':''}" aria-pressed="${id===viewTab}">${label}</button>`).join('')}</div><div class="design-effects">${effects}</div></div><div class="design-preview" data-readonly="true">${lockedPreview(content)}</div>`;
+    app.innerHTML=`<div class="design-toolbar"><div><span class="eyebrow">Атлас наших приключений</span><p>Просмотр оформления · прогресс квеста не меняется</p></div>${btn('К подготовке','play-admin','secondary')}<div class="design-tabs">${views.map(([id,label])=>`<button type="button" data-action="design-view" data-id="${id}" class="${id===viewTab?'selected':''}" aria-pressed="${id===viewTab}">${label}</button>`).join('')}</div><div class="design-effects">${effects}</div>${episodeLinks?`<div class="design-episodes" aria-label="Сцены главы">${episodeLinks}</div>`:''}</div><div class="design-preview" data-readonly="true">${lockedPreview(content)}</div>`;
     if (new URLSearchParams(location.hash.slice(1)).get('transition')==='1' && selectedView!=='intro' && selectedView!=='ending') openPassage(transitionIndex);
   }
   const allCards = () => [...C.stages.slice(0,6), ...C.resources, C.stages[6]];
@@ -293,6 +309,7 @@
     if (a==='preview-passage' && location.hash.startsWith('#design')) {openPassage(Number(id));return;}
     if (a==='design-replay' && location.hash.startsWith('#design')) {renderDesign();return;}
     if (a==='design-view') {location.hash='design='+id;return;}
+    if (a==='design-episode') {const scene=V.episodes[id];if(scene)location.hash='design='+scene.world+'&scene='+id;return;}
     if (a==='design') {location.hash='design=intro';return;}
     if (a==='play-admin') {location.hash='admin';return;}
     if (location.hash.startsWith('#design')) return;
@@ -362,3 +379,4 @@
   });
   route();
 })();
+
