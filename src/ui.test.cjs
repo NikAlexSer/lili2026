@@ -4,8 +4,8 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
-function fixture(href='http://192.168.1.10:8080/',store=new Map(),publish={}) {
-  const ids=new Map(),events={},windowEvents={};
+function fixture(href='http://192.168.1.10:8080/',store=new Map(),publish={},reduced=false) {
+  const ids=new Map(),events={},windowEvents={},timers=new Map();let timerId=0;
   class Element {
     constructor(id){this.id=id;this.children=[];this.ids=[];this.dataset={};this.value='';this._html='';}
     set innerHTML(text){
@@ -19,14 +19,15 @@ function fixture(href='http://192.168.1.10:8080/',store=new Map(),publish={}) {
     focus(){}select(){}click(){}close(){this.open=false;}showModal(){this.open=true;}
     getContext(){return {fillStyle:'',fillRect(){}};}
   }
-  for(const id of ['app','storage-alert','demo-banner','demo-return','chapter-progress','journal-button','journal'])ids.set(id,new Element(id));
+  for(const id of ['app','storage-alert','demo-banner','demo-return','chapter-progress','journal-button','journal','chapter-passage'])ids.set(id,new Element(id));
   const document={body:{dataset:{}},querySelector:s=>ids.get(s.slice(1))||null,addEventListener:(n,f)=>events[n]=f,createElement:()=>new Element()};
   const location=new URL(href);
-  const context={QUEST_PUBLISH_CONFIG:publish,QUEST_VISUAL_ASSETS:{wanted:true,wantedPoster:true,ending:true,endingOriginal:true,portraits:{castle:true,heist:true,magic:true,island:true}},document,location,URL,URLSearchParams,Blob,console,confirm:()=>true,setTimeout:()=>0,localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)},history:{replaceState:(_a,_b,url)=>{location.href=new URL(url,location.href).href;}},fetch:()=>Promise.resolve({ok:false}),window:{scrollTo(){},print(){context.printed=true;},addEventListener:(n,f)=>windowEvents[n]=f}};
+  const context={QUEST_PUBLISH_CONFIG:publish,QUEST_VISUAL_ASSETS:{wanted:true,wantedPoster:true,ending:true,endingOriginal:true,portraits:{castle:true,heist:true,magic:true,island:true}},document,location,URL,URLSearchParams,Blob,console,confirm:()=>true,setTimeout:f=>{timers.set(++timerId,f);return timerId;},clearTimeout:id=>timers.delete(id),localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)},history:{replaceState:(_a,_b,url)=>{location.href=new URL(url,location.href).href;}},fetch:()=>Promise.resolve({ok:false}),window:{matchMedia:()=>({matches:reduced}),scrollTo(){},print(){context.printed=true;},addEventListener:(n,f)=>windowEvents[n]=f}};
   context.globalThis=context;vm.createContext(context);
-  for(const file of ['content.js','engine.js','qr.js','visuals.js','ui.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,file),'utf8'),context,{filename:file});
+  for(const file of ['content.js','engine.js','qr.js','visuals.js','moments.js','ui.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,file),'utf8'),context,{filename:file});
   return {
     ids,store,context,html:()=>ids.get('app').innerHTML,
+    flushTimers:()=>{for(const [id,f]of [...timers]){timers.delete(id);f();}},
     click:(action,id)=>events.click({target:{closest:()=>({dataset:{action,id}})}}),
     code:code=>{ids.get('code-input').value=code;events.submit({target:{id:'code-form'},preventDefault(){}});},
     hash:hash=>{location.hash=hash;windowEvents.hashchange();},
@@ -116,4 +117,72 @@ test('Pages subdirectory supports all QR links at the permanent root',()=>{
   const f=fixture('https://nikalexser.github.io/lili2026/#code=1842',new Map(),{siteUrl:'https://nikalexser.github.io/lili2026/'});
   assert.equal(f.state().phase,'tower');assert.equal(f.context.location.pathname,'/lili2026/');
   f.hash('#code=7315');assert.equal(f.state().reward,'badge');
+});
+
+test('chapter openings occur only at boundaries and can be skipped without advancing',()=>{
+  const f=fixture(), gate=f.ids.get('chapter-passage');
+  f.click('start');assert.equal(gate.open,true);assert.match(gate.innerHTML,/Королевская грамота/);
+  const started=f.state();f.click('dismiss-passage');assert.equal(gate.open,false);assert.deepEqual(f.state(),started);
+  f.code('1842');assert.equal(gate.open,false);f.code('7315');assert.equal(gate.open,false);
+  assert.match(f.html(),/screen is-new/);assert.match(f.html(),/Тайна раскрыта/);
+  const reload=fixture('http://192.168.1.10:8080/',f.store);assert.doesNotMatch(reload.html(),/screen is-new/);
+  reload.click('continue');assert.equal(reload.ids.get('chapter-passage').open,true);
+  assert.match(reload.ids.get('chapter-passage').innerHTML,/Билет на Дикий Запад/);
+  reload.flushTimers();assert.equal(reload.ids.get('chapter-passage').open,false);assert.equal(reload.state().phase,'gta');
+  reload.code('5029');reload.code('8961');reload.code('2437');reload.click('continue');
+  assert.match(reload.ids.get('chapter-passage').innerHTML,/Волшебная почта/);
+  reload.hash('#admin');assert.equal(reload.ids.get('chapter-passage').open,false);
+  reload.flushTimers();assert.equal(reload.ids.get('chapter-passage').open,false);
+});
+test('reduced motion bypasses automatic chapter openings',()=>{
+  const f=fixture('https://example.test/',new Map(),{},true);f.click('start');
+  assert.notEqual(f.ids.get('chapter-passage').open,true);assert.match(f.html(),/Затерянное королевство/);
+});
+test('buildings stay on the island after reload, including the final city puzzle',()=>{
+  let f=fixture();f.click('start');f.code('1842');f.code('7315');f.click('continue');
+  f.code('5029');f.code('8961');f.code('2437');f.click('continue');f.code('6148');f.click('continue');
+  assert.match(f.html(),/построек пока нет/);assert.doesNotMatch(f.html(),/class="chart-road"/);
+  for(const code of ['3752','9284','4619','7536','2085'])f.code(code);
+  for(const [i,id]of ['road','settlement','city'].entries()) {
+    f.click('build',id);assert.match(f.html(),new RegExp('data-fresh="'+id+'"'));
+    const saved=f.state();f.click('build',id);assert.deepEqual(f.state(),saved);
+    f=fixture('https://example.test/',f.store);assert.match(f.html(),new RegExp('data-built="'+(i+1)+'"'));
+    assert.match(f.html(),/class="chart-road"/);assert.match(f.html(),/data-fresh=""/);
+    if(i>0)assert.match(f.html(),/chart-settlement chart-building/);
+    if(i===2){assert.match(f.html(),/chart-city chart-building/);assert.equal(f.state().phase,'final');}
+  }
+  f.code('9473');f.click('continue');assert.equal(f.state().phase,'epilogue');
+});
+test('journal keepsakes follow earned rewards without revealing the other gifts',()=>{
+  let f=fixture();f.click('journal');let html=f.ids.get('journal').innerHTML;
+  assert.equal((html.match(/class="keepsake [^\"]+ sealed"/g)||[]).length,4);
+  assert.doesNotMatch(html,/Colt Express|Catan 3D|Стилус|Билет на Дикий Запад/);
+  f.click('close-journal');f.click('start');f.code('1842');f.code('7315');
+  f=fixture('https://example.test/',f.store);f.click('journal');html=f.ids.get('journal').innerHTML;
+  assert.match(html,/Герб королевства/);assert.equal((html.match(/class="keepsake [^\"]+ unlocked"/g)||[]).length,1);
+});
+test('effect previews and all construction previews leave actual progress unchanged',()=>{
+  const f=fixture();f.click('start');f.code('1842');const saved=JSON.stringify([...f.store]);
+  for(const id of ['gift','wanted','island-road','island-settlement','island-city']) {
+    f.hash('#design='+id);assert.equal(JSON.stringify([...f.store]),saved);
+    if(id==='island-city')assert.match(f.html(),/chart-city chart-building/);
+    f.click('preview-passage','3');assert.equal(f.ids.get('chapter-passage').open,true);
+    f.click('dismiss-passage');assert.equal(JSON.stringify([...f.store]),saved);
+    f.click('design-replay');assert.equal(JSON.stringify([...f.store]),saved);
+  }
+  f.hash('');assert.equal(f.state().phase,'tower');
+});
+
+test('direct transition preview opens visibly without starting or changing the quest',()=>{
+  const f=fixture('https://example.test/#design=castle&transition=1');
+  assert.equal(f.ids.get('chapter-passage').open,true);assert.match(f.ids.get('chapter-passage').innerHTML,/Королевская грамота/);
+  assert.equal(f.store.has('birthday-quest-v2'),false);f.click('dismiss-passage');
+  assert.equal(f.store.has('birthday-quest-v2'),false);
+});
+test('heist clues name the hiding places without naming the unrevealed gift',()=>{
+  const f=fixture();f.click('start');assert.doesNotMatch(f.html(),/Значок Carcassonne|Colt Express|Catan 3D/);
+  f.code('1842');f.code('7315');f.click('continue');
+  f.code('5029');assert.match(f.html(),/Тихий перрон/);assert.doesNotMatch(f.html(),/Кольт|Colt Express|Catan 3D/);
+  f.code('8961');assert.doesNotMatch(f.html(),/Кольт|Colt Express|Catan 3D/);
+  f.code('2437');assert.match(f.html(),/Colt Express/);
 });

@@ -6,7 +6,7 @@ const output = path.resolve(process.argv[2] || path.join(source,'..'));
 const pagesMode=process.argv.includes('--pages');
 fs.mkdirSync(output,{recursive:true});
 let html = fs.readFileSync(path.join(source,'template.html'),'utf8');
-for (const [tag,file] of Object.entries({STYLE:'style.css',DESIGN:'design.css',EDITION:'edition.css',CONTENT:'content.js',ENGINE:'engine.js',QR:'qr.js',VISUALS:'visuals.js',UI:'ui.js'})) {
+for (const [tag,file] of Object.entries({STYLE:'style.css',DESIGN:'design.css',EDITION:'edition.css',MOMENTS:'moments.css',MOMENTS_JS:'moments.js',CONTENT:'content.js',ENGINE:'engine.js',QR:'qr.js',VISUALS:'visuals.js',UI:'ui.js'})) {
   const text = fs.readFileSync(path.join(source,file),'utf8').replace(/<\/script/gi,'<\\/script');
   html = html.replace('/* '+tag+' */',()=>text);
 }
@@ -38,6 +38,6 @@ if(pagesMode) {
 function copyIfNeeded(from,to) {if (fs.existsSync(from) && path.resolve(from)!==path.resolve(to)) fs.copyFileSync(from,to);}
 for (const file of ['server.cjs','start.cmd','README.md','organizer-guide.md']) copyIfNeeded(path.join(source,file),path.join(output,file));
 fs.mkdirSync(path.join(output,'src'),{recursive:true});
-for (const file of ['template.html','content.js','engine.js','ui.js','qr.js','style.css','design.css','edition.css','visuals.js','build.cjs','publish-config.json','engine.test.cjs','server.test.cjs','ui.test.cjs','art-prompts.md']) copyIfNeeded(path.join(source,file),path.join(output,'src',file));
+for (const file of ['template.html','content.js','engine.js','ui.js','qr.js','style.css','design.css','edition.css','visuals.js','moments.js','moments.css','build.cjs','publish-config.json','engine.test.cjs','server.test.cjs','ui.test.cjs','art-prompts.md']) copyIfNeeded(path.join(source,file),path.join(output,'src',file));
 if (path.resolve(source,'assets')!==path.resolve(output,'src/assets')) fs.cpSync(path.join(source,'assets'),path.join(output,'src/assets'),{recursive:true});
 console.log('Built '+path.join(output,pagesMode?'index.html':'quest.html')+' ('+Buffer.byteLength(html)+' bytes)');

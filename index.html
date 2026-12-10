@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b121c">
 <meta name="description" content="Личное приключение через четыре мира. С днём рождения, любимая!">
 <title>Четыре мира и одна волшебница</title>
@@ -380,6 +380,176 @@ body[data-theme=ending]{--bg:#26212b;--panel:#372c39;--accent:#e8c59c;--glow:#79
   }
   body[data-theme=castle] .story-text:first-letter{font-family:'Quest Medieval',var(--serif);font-weight:400}
 }
+
+/* Brief chapter openings, keepsakes and an island that remembers its buildings. */
+@media screen {
+  .chapter-passage{padding:0;border:0;background:transparent;color:#493e2c;width:min(560px,calc(100% - 36px));max-height:calc(100dvh - 36px);overflow:auto;scrollbar-width:none;box-shadow:0 35px 100px #0007}
+  .chapter-passage::backdrop{background:#071613d9;backdrop-filter:blur(5px)}
+  .passage-sheet{position:relative;isolation:isolate;overflow:hidden;padding:30px 34px 22px;text-align:center;background:#eddfbc;background-image:radial-gradient(ellipse at 0 0,#a77c3e30,transparent 60%),repeating-linear-gradient(0deg,#7d673006 0 1px,transparent 1px 4px);border:1px solid #b79a61;animation:passage-arrive .35s ease-out both}
+  .passage-edge{position:absolute;inset:12px;border:1px solid #98774455;z-index:-1;pointer-events:none}
+  .passage-edge:after{content:'✦';position:absolute;left:50%;top:-10px;padding:0 12px;transform:translateX(-50%);background:#eddfbc;color:#9a793c;font-size:16px}
+  .passage-artifact{font:10px/1.5 var(--typewriter,monospace);letter-spacing:2px;text-transform:uppercase;opacity:.65;margin-bottom:22px}
+  .passage-emblem{display:grid;place-items:center;width:110px;height:110px;border:1px solid #a3824660;border-radius:50%;margin:0 auto 25px;color:#866530;box-shadow:0 0 0 6px #a3824609,0 0 0 7px #a3824620}
+  .passage-sheet .eyebrow{color:#77613c;font-size:11px;letter-spacing:2px;line-height:1.6}
+  .passage-sheet h2{font-family:var(--serif);font-weight:700;font-size:45px;line-height:1.12;margin:15px 0 19px;color:inherit}
+  .passage-sheet>p{font:23px/1.4 var(--hand);max-width:360px;margin:0 auto 15px}
+  .passage-skip{display:inline-flex;gap:16px;align-items:center;justify-content:center;min-height:44px;padding:9px 17px;border:0;border-radius:3px;background:transparent;color:inherit;font-size:12px;letter-spacing:.5px}
+  .passage-skip:hover{background:#6b502b12}.passage-skip:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+  .passage-progress{position:absolute;inset:auto 0 0;height:3px;background:currentColor;opacity:.35;transform-origin:left;animation:passage-time 1.8s linear both}
+  .passage-castle h2{font-family:'Quest Medieval',var(--serif);font-weight:400}
+  .passage-castle .passage-emblem{animation:parchment-open .7s ease-out both}
+  .passage-heist{background-color:#dcc7a0;border-left:8px double #9a7948;border-right:8px double #9a7948;background-image:linear-gradient(90deg,transparent 49.7%,#7b62301b 50%,transparent 50.3%);color:#58422f}
+  .passage-heist h2{font-family:var(--western);font-size:39px;text-transform:uppercase;letter-spacing:1px}
+  .passage-heist .passage-artifact{border-top:1px solid #8b6b4844;border-bottom:1px solid #8b6b4844;padding:9px 0;margin:0 14px 24px}
+  .passage-heist .passage-emblem{border-radius:0;border:0;border-bottom:3px double #9c784d;box-shadow:none;height:88px;margin-bottom:25px}
+  .passage-heist .passage-emblem svg{animation:train-arrives .9s cubic-bezier(.2,.75,.3,1) both}
+  .passage-heist .passage-edge{border-style:dashed}
+  .passage-magic{background-color:#f1e8df;color:#594361;background-image:radial-gradient(ellipse at 50% 30%,#d3bcdd66,transparent 60%)}
+  .passage-magic .passage-edge{border-color:#947b9c66}.passage-magic .passage-edge:after{color:#927599;background:#f1e8df}
+  .passage-magic h2{font-style:italic;animation:ink-appears 1s ease-out both}
+  .passage-magic .passage-emblem{color:#775d80;border-color:#92759c66;box-shadow:0 0 32px #ab82c74d,0 0 0 7px #92759c16;animation:magic-seal .9s ease-out both}
+  .passage-island{background-color:#e5e8d1;color:#345545;background-image:linear-gradient(#577f6210 1px,transparent 1px),linear-gradient(90deg,#577f6210 1px,transparent 1px);background-size:26px 26px}
+  .passage-island .passage-edge:after{background:#e5e8d1;color:#577d60}.passage-island .eyebrow{color:#4b7157}
+  .passage-island .passage-emblem{border-color:#577d6055;color:#426c55;box-shadow:0 0 0 7px #577d6014}
+  .passage-island .passage-emblem svg{animation:compass-settles .9s cubic-bezier(.2,.7,.3,1) both}
+
+  .reward-stamp{display:inline-flex;gap:8px;align-items:center;padding:7px 12px;margin:0 0 22px;border:2px solid currentColor;color:var(--accent);font:12px/1.3 var(--typewriter);letter-spacing:1.4px;text-transform:uppercase;transform:rotate(-4deg);opacity:.85}
+  .reward.is-new .reward-stamp{animation:reward-stamp .55s cubic-bezier(.2,.9,.3,1.1) both}
+  .reward.is-new .reward-scene,.reward.is-new .wanted-side{animation:reward-art 1s ease-out .15s both}
+  .reward.is-new .gift-label{animation:reward-copy .5s ease-out .35s both}
+  .reward.is-new h1{animation:reward-copy .6s ease-out .5s both}
+  .reward.is-new .prose{animation:reward-copy .6s ease-out .65s both}
+  .reward.is-new .transition-note,.reward.is-new .btn{animation:reward-copy .5s ease-out .85s both}
+  .ending.is-new .ending-memory{animation:reward-art 1s ease-out both}
+  .ending.is-new .ending-letter{animation:reward-copy .8s ease-out .25s both}
+
+  .development-map{position:relative;margin:24px 0;background:#e6dfc4;color:#395346;border:1px solid #b4aa7f;border-radius:4px;overflow:hidden;box-shadow:0 10px 26px #0002;background-image:linear-gradient(#6077610a 1px,transparent 1px),linear-gradient(90deg,#6077610a 1px,transparent 1px);background-size:30px 30px;scroll-margin:30px}
+  .development-map:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+  .development-heading{padding:21px 23px 0;text-align:left}.development-heading .eyebrow{display:block;font-size:9px;letter-spacing:1.8px;color:#67765b}
+  .development-heading strong{display:block;font:700 26px/1.25 var(--serif);margin-top:7px}
+  .development-chart{display:block;width:100%;height:auto;overflow:visible}
+  .chart-sea-line{stroke:#648480;stroke-width:1.5;fill:none;opacity:.4}
+  .chart-island{fill:#c4ceaa;stroke:#7e976c;stroke-width:2;stroke-linejoin:round}
+  .chart-contour{fill:none;stroke:#7f976841;stroke-width:1.5}
+  .chart-trees{fill:#597858;stroke:#597858;stroke-width:2;stroke-linejoin:round}
+  .chart-mountains{fill:#a1b09a;stroke:#6e8271;stroke-width:1.5;stroke-linejoin:round}
+  .chart-road-ghost{fill:none;stroke:#7c8b5f77;stroke-width:2;stroke-dasharray:4 6}
+  .chart-road{fill:none;stroke:#aa7446;stroke-width:7;stroke-linecap:round}
+  .chart-harbor{stroke:#6b7253;stroke-width:3;fill:#d9d3a6;stroke-linecap:round}
+  .chart-shadow{fill:#4c5a4533}.chart-wall{fill:#f3e7bc;stroke:#746b46;stroke-width:1.6;stroke-linejoin:round}
+  .chart-roof{fill:#a85e47;stroke:#744c37;stroke-width:1.8;stroke-linejoin:round}
+  .chart-door{fill:#795d3e;stroke:#5e533b;stroke-width:1.2}.chart-window{fill:#849e87;stroke:#626f4f;stroke-width:1}
+  .chart-chimney{fill:#9d7658;stroke:#6b5a43;stroke-width:1.5}.chart-flagpole{stroke:#645b39;stroke-width:2}.chart-flag{fill:#c69c49;stroke:#91723e;stroke-width:1.5}
+  .chart-site{fill:none;stroke:#84956a;stroke-dasharray:3 4;opacity:.55}
+  .chart-compass{fill:none;stroke:#6d856b;stroke-width:1;opacity:.7}.chart-compass path:last-child{fill:#6d856b}
+  .chart-label{fill:#647454;font:10px var(--typewriter);letter-spacing:1px}.chart-north{fill:#647454;font:12px var(--serif)}
+  .development-map figcaption{font:14px/1.6 var(--book);padding:0 23px 21px;text-align:left;min-height:43px}
+  .build-finished-mark{display:inline-grid;place-items:center;width:23px;height:23px;border:1px solid #6c8762;border-radius:50%;font-family:system-ui;margin-right:9px;color:#4c704b}
+  .development-map[data-fresh=road] .chart-road{stroke-dasharray:1;animation:road-draw .9s ease-out both}
+  .development-map[data-fresh=settlement] .chart-settlement,.development-map[data-fresh=city] .chart-city{transform-box:fill-box;transform-origin:center bottom;animation:building-rise .8s cubic-bezier(.2,.85,.3,1.15) both}
+  .development-map[data-fresh]:not([data-fresh=""]) .build-finished-mark{animation:reward-stamp .5s ease-out both}
+  .puzzle-card .development-map{margin:0 0 27px;box-shadow:none;border-color:#89946d66;background-color:#e4e6cd}
+  .puzzle-card .development-heading{padding:17px 17px 0}.puzzle-card .development-heading strong{font-size:24px}
+  .puzzle-card .development-map figcaption{font-size:13px;padding:0 17px 17px}
+
+  #journal{width:min(710px,calc(100% - 32px));max-width:none}
+  .keepsake-collection{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:26px 0}
+  .keepsake{position:relative;min-width:0;padding:23px 18px 20px;text-align:center;background:#e8ddbe;color:#4e5337;border:1px solid #b29c64;border-radius:3px;box-shadow:0 5px 13px #0002}
+  .keepsake:before{content:'';position:absolute;inset:7px;border:1px solid #81734633;pointer-events:none}
+  .keepsake-number{font:9px/1.5 var(--typewriter);text-transform:uppercase;letter-spacing:2px;opacity:.7}
+  .keepsake-emblem{display:grid;place-items:center;width:65px;height:65px;margin:17px auto 14px;border:1px solid #94814e60;border-radius:50%}
+  .keepsake h3{font:700 24px/1.15 var(--serif);margin:0 0 10px;overflow-wrap:break-word}
+  .keepsake p{font:20px/1.25 var(--hand);margin:0 auto 10px;max-width:200px}
+  .keepsake-seal{display:block;font:8px/1.6 var(--typewriter);letter-spacing:.5px;text-transform:uppercase;opacity:.65}
+  .keepsake-heist{background:#deccaa;color:#674635;border-style:dashed}.keepsake-heist h3{font:700 21px/1.25 var(--western)}
+  .keepsake-magic{background:#e9dfe4;color:#6a4f70}.keepsake-island{background:#dbe2c8;color:#46644d}
+  .keepsake-castle h3{font-family:'Quest Medieval',var(--serif);font-weight:400}
+  .keepsake.sealed{background:#ffffff03;box-shadow:none;border:1px dashed var(--line);color:var(--muted)}
+  .keepsake.sealed:before{border-color:var(--line)}.keepsake.sealed .keepsake-emblem{border-color:var(--line);opacity:.6}
+  .keepsake.sealed h3{font:700 21px var(--serif)}.keepsake.sealed p{font:12px/1.6 var(--sans,system-ui);opacity:.7}
+  .design-effects{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}.design-effects .btn{font-size:12px;min-height:42px;padding:10px 14px}
+  .design-preview .reward,.design-preview .ending{animation:none}
+  @keyframes passage-arrive{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+  @keyframes passage-time{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes parchment-open{from{clip-path:inset(48% 0)}to{clip-path:inset(0)}}
+  @keyframes train-arrives{from{opacity:0;transform:translateX(-65px)}to{opacity:1;transform:translateX(0)}}
+  @keyframes ink-appears{from{opacity:0;filter:blur(5px)}to{opacity:1;filter:blur(0)}}
+  @keyframes magic-seal{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+  @keyframes compass-settles{from{transform:rotate(-100deg)}to{transform:rotate(0)}}
+  @keyframes reward-stamp{from{opacity:0;transform:scale(1.4) rotate(-12deg)}to{opacity:.85;transform:scale(1) rotate(-4deg)}}
+  @keyframes reward-art{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0)}}
+  @keyframes reward-copy{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes road-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @keyframes building-rise{from{opacity:0;transform:translateY(12px) scale(.7)}to{opacity:1;transform:translateY(0) scale(1)}}
+  @media(max-width:700px){
+    .passage-sheet{padding:27px 23px 18px}.passage-sheet h2{font-size:37px}.passage-heist h2{font-size:33px}
+    .passage-emblem{width:90px;height:90px;margin-bottom:23px}.passage-emblem svg{width:56px;height:56px}
+    .passage-sheet>p{font-size:22px}.passage-artifact{font-size:9px;letter-spacing:1.3px}
+    .reward-stamp{font-size:10px;padding:7px 10px;margin-bottom:16px}
+    .development-heading{padding:19px 17px 0}.development-heading strong{font-size:25px}
+    .development-map figcaption{font-size:13px;padding:0 17px 18px}
+    .keepsake-collection{gap:10px}.keepsake{padding:20px 12px 18px}.keepsake h3{font-size:22px}
+    .keepsake-heist h3{font-size:19px}.keepsake p{font-size:19px}.keepsake-seal{font-size:7px}
+    #journal{padding:28px 20px}
+  }
+  @media(max-width:480px){
+    html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+    body{padding-bottom:env(safe-area-inset-bottom,0px)}
+    .shell{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+    header{min-height:65px;gap:12px}.brand{font-size:26px;white-space:nowrap}.header-right{gap:12px}
+    main{padding-top:22px;padding-bottom:35px}.chapter-label{font-size:10px;letter-spacing:1.1px;margin-bottom:15px}
+    .intro-copy h1{font-size:clamp(43px,12.5vw,54px);line-height:1.04;letter-spacing:-.6px;margin:18px 0 23px}
+    .intro-copy .prose{font-size:17px;line-height:1.75}.intro{gap:26px}.intro .btn{min-height:54px}
+    .atlas-bookplate strong{font-size:27px}.world span{font-size:21px}.world-thumb{width:48px;height:62px}
+    .chapter-layout,.reward.reward-with-art{gap:22px}
+    .chapter-artwork.large-artwork .chapter-person,.reward-scene.large-artwork .chapter-person,.island-illustration.large-artwork .chapter-person{height:min(88vw,330px);max-height:42vh;max-height:42svh;aspect-ratio:auto;border-width:5px}
+    .large-artwork .chapter-person>svg{width:100%;height:100%;aspect-ratio:auto}
+    .large-artwork .has-portrait .scene-caption{padding:16px 18px 19px}.large-artwork .has-portrait .scene-caption>strong{font-size:29px;line-height:1.12}
+    .large-artwork .has-portrait .scene-caption>span{font-size:9px;letter-spacing:1.3px;margin-bottom:6px}
+    body[data-theme=heist] .large-artwork .scene-caption>strong{font-size:28px}
+    .chapter-layout>.puzzle-card{padding:25px 22px 23px}body[data-theme=heist] .chapter-layout>.puzzle-card{padding-left:29px;padding-right:21px}
+    .puzzle-card .puzzle-heading{gap:10px;padding-bottom:16px;margin-bottom:21px}.puzzle-heading .dispatch-stamp{display:none}
+    .puzzle h1{font-size:33px;line-height:1.15;margin-bottom:21px}body[data-theme=castle] .puzzle h1{font-size:33px}
+    body[data-theme=heist] .puzzle h1{font-size:30px;line-height:1.2}body[data-theme=magic] .puzzle h1{font-size:35px}
+    .puzzle-card .story-text{font-size:18px;line-height:1.75}body[data-theme=heist] .puzzle-card .story-text{font-size:15.5px;line-height:1.8}
+    body[data-theme=magic] .puzzle-card .story-text{font-size:24px;line-height:1.45}body[data-theme=castle] .story-text:first-letter{font-size:52px}
+    .puzzle-card .instruction{font-size:13.5px;line-height:1.65;margin:24px 0 12px}
+    .puzzle-card .code-row input{min-height:55px;font-size:27px;letter-spacing:8px}.puzzle-card .code-row .btn{min-height:52px}
+    #code-input{scroll-margin:24px}.puzzle-card .hint-box p,.puzzle-card .notice{font-size:14px;line-height:1.6}
+    .reward-with-art h1,.reward-wanted h1{font-size:36px;line-height:1.15}.reward-with-art .prose{font-size:17px;line-height:1.8}
+    .reward-wanted .prose{font-size:15px;line-height:1.8}.reward .transition-note{font-size:24px;line-height:1.45}
+    .reward .gift-label{font-size:12px;max-width:100%;line-height:1.6}.reward .btn{width:100%;min-height:54px;font-size:16px}
+    .reward-with-art .reward-medal{width:80px;height:80px;margin:19px auto 26px}.reward-medal svg{width:40px;height:40px}
+    .island-illustration{margin-bottom:25px}.island-body .island-header h1{font-size:36px}.island-body .island-header>p{font-size:16px;line-height:1.75}
+    .island-map-frame{padding:24px 2px 17px}.inventory{gap:6px;margin:18px 0 23px}.stock{font-size:16px;padding:7px;gap:5px}
+    .stock .terrain-art-small{width:24px;height:24px}.construction{padding:23px 19px}.construction h2{font-size:28px;line-height:1.2}
+    .construction .build-description{font-size:15px;line-height:1.7}.build-track{gap:10px}.build-track>div{font-size:11.5px;gap:5px}.build-track svg{width:17px;height:17px}
+    .cost{font-size:12px;gap:6px}.cost>span{padding:5px 7px;gap:5px}.construction .btn{min-height:54px;font-size:16px}
+    .ending h1{font-size:49px;line-height:1.08}.ending-letter{padding:27px 23px}.ending .ending-letter .prose{font-size:25px;line-height:1.5}
+    .keepsake-collection{grid-template-columns:1fr}
+    .keepsake{display:grid;grid-template-columns:50px minmax(0,1fr);column-gap:14px;padding:22px 18px;text-align:left;align-items:center}
+    .keepsake-number,.keepsake h3,.keepsake p,.keepsake-seal{grid-column:2}
+    .keepsake-emblem{grid-column:1;grid-row:1/span 4;width:50px;height:50px;margin:auto}
+    .keepsake-emblem svg{width:29px;height:29px}.keepsake-number{margin-bottom:6px}
+    .keepsake h3{font-size:22px}.keepsake p{margin:0 0 8px;max-width:none}.keepsake-seal{font-size:7px}
+    #journal>.eyebrow{padding-right:38px;font-size:10px;letter-spacing:1.7px}
+  }
+  @media(max-width:380px){.development-heading strong{font-size:23px}.keepsake{padding:21px 16px;column-gap:11px;grid-template-columns:42px minmax(0,1fr)}.keepsake-emblem{width:42px;height:42px}.keepsake h3{font-size:21px}}
+  @media(max-height:580px){.passage-sheet{padding-top:22px}.passage-emblem{width:65px;height:65px;margin:10px auto 15px}.passage-emblem svg{width:42px;height:42px}.passage-artifact{margin-bottom:10px}.passage-sheet h2{font-size:32px;margin:10px 0}.passage-sheet>p{font-size:21px}}
+  @media(max-height:500px) and (min-width:600px) and (max-width:1000px){
+    header{min-height:62px}main{padding-top:22px}.shell{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+    .chapter-layout,.reward.reward-with-art,.island{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:22px;align-items:start;max-width:none}
+    .chapter-artwork,.reward-with-art .reward-scene,.island-illustration{position:static;max-width:210px;margin:0}
+    .large-artwork .has-portrait .scene-caption{padding:16px}.large-artwork .has-portrait .scene-caption>strong{font-size:26px}
+    .chapter-layout>.puzzle-card{padding:27px}.puzzle h1{font-size:34px}.puzzle-card .story-text{font-size:18px}
+    body[data-theme=heist] .puzzle h1{font-size:31px}body[data-theme=heist] .puzzle-card .story-text{font-size:15px}
+    body[data-theme=magic] .puzzle-card .story-text{font-size:24px}.reward-with-art h1{font-size:34px}.reward-with-art .prose{font-size:17px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+}
+@media print{.chapter-passage,.development-map,.keepsake-collection{display:none!important}}
 </style>
 </head>
 <body>
@@ -393,9 +563,10 @@ body[data-theme=ending]{--bg:#26212b;--panel:#372c39;--accent:#e8c59c;--glow:#79
 </header>
 <main id="app" aria-live="polite"></main>
 <noscript>Для приключения нужен JavaScript. Включи его в настройках браузера.</noscript>
-<footer><span>С любовью, для моего любимого напарника ♥</span><a href="#admin" class="organizer-link">Для организатора</a></footer>
+<footer><span>С любовью, для моего любимого напарника ♥</span></footer>
 </div>
 <dialog id="journal" aria-label="Дневник приключения"></dialog>
+<dialog id="chapter-passage" class="chapter-passage" aria-labelledby="passage-title"></dialog>
 <script>globalThis.QUEST_CONTENT = {
   "title": "Четыре мира и одна волшебница",
   "stages": [
@@ -444,7 +615,7 @@ body[data-theme=ending]{--bg:#26212b;--panel:#372c39;--accent:#e8c59c;--glow:#79
     },
     {
       "icon": "🚂",
-      "title": "Операция «Кольт»",
+      "title": "Операция «Тихий перрон»",
       "text": "СОВЕРШЕННО СЕКРЕТНО\nЦенный груз доставлен на временный склад. Он находится за пределами жилых помещений, но покидать квартиру не потребуется. Там хранятся вещи, которые давно ждут своего часа. Температура ниже комнатной.",
       "location": "Балкон-склад",
       "id": "depot",
@@ -2030,15 +2201,65 @@ module.exports = QRCode;
   root.QuestVisual={atlas,ornament,cover,banner,resource,wanted,finale};
 })(globalThis);
 </script>
+<script>(function (root) {
+  'use strict';
+  const passages = [
+    {world:'castle', eyebrow:'Глава I · Королевство', title:'Камень и тайна', note:'У каждой большой истории есть первая страница.', icon:'castle', artifact:'Королевская грамота'},
+    {world:'heist', eyebrow:'Глава II · Ограбление', title:'Дело особой важности', note:'Билет в один конец. К новым приключениям.', icon:'train', artifact:'Билет на Дикий Запад'},
+    {world:'magic', eyebrow:'Глава III · Магия', title:'Палочка выбирает', note:'Некоторые письма находят только свою волшебницу.', icon:'wand', artifact:'Волшебная почта'},
+    {world:'island', eyebrow:'Глава IV · Экспедиция', title:'За новым горизонтом', note:'На этой карте ещё нет наших дорог.', icon:'compass', artifact:'Путевой лист исследовательницы'}
+  ];
+  const keepsakes = [
+    {id:'badge', name:'Герб королевства', note:'Первая тайна раскрыта.', world:'castle', icon:'castle'},
+    {id:'colt', name:'Билет на Дикий Запад', note:'То самое ограбление сердца.', world:'heist', icon:'train'},
+    {id:'stylus', name:'Печать волшебницы', note:'Новые миры начинаются с тебя.', world:'magic', icon:'wand'},
+    {id:'catan', name:'Компас новых земель', note:'Остров стал частью нашей истории.', world:'island', icon:'compass'}
+  ];
+  function passage(index, icon) {
+    const p=passages[index];
+    if (!p) return '';
+    return `<div class="passage-sheet passage-${p.world}"><div class="passage-edge" aria-hidden="true"></div><div class="passage-artifact">${p.artifact}</div><div class="passage-emblem" aria-hidden="true">${icon(p.icon,68)}</div><div class="eyebrow">${p.eyebrow}</div><h2 id="passage-title">${p.title}</h2><p>${p.note}</p><button class="passage-skip" type="button" data-action="dismiss-passage">Открыть главу <span aria-hidden="true">→</span></button><div class="passage-progress" aria-hidden="true"></div></div>`;
+  }
+  function trophies(rewards, icon) {
+    return `<div class="keepsake-collection">${keepsakes.map((k,i)=>{
+      const unlocked=rewards.includes(k.id);
+      return `<article class="keepsake keepsake-${k.world} ${unlocked?'unlocked':'sealed'}"><span class="keepsake-number">Глава ${['I','II','III','IV'][i]}</span><div class="keepsake-emblem">${icon(unlocked?k.icon:'lock',36)}</div><h3>${unlocked?k.name:'История впереди'}</h3><p>${unlocked?k.note:'Здесь появится памятный знак.'}</p>${unlocked?'<span class="keepsake-seal">Сохранено в нашей истории</span>':''}</article>`;
+    }).join('')}</div>`;
+  }
+  function islandPlan(built=[], fresh=null) {
+    const road=built.includes('road'), settlement=built.includes('settlement'), city=built.includes('city');
+    const title=city?'Наш город на карте':settlement?'Здесь начинается наш дом':road?'Первая дорога проложена':'Место для нашей истории';
+    const status=city?'Город построен. Впереди — новый горизонт.':settlement?'Поселение основано. Следующая мечта — город.':road?'Дорога готова. Здесь появится поселение.':'Найди припасы — и на карте появятся первые постройки.';
+    const pieces=[road?'дорога':'',settlement?'поселение':'',city?'город':''].filter(Boolean).join(', ')||'построек пока нет';
+    return `<figure id="island-development" class="development-map" data-built="${built.length}" data-fresh="${fresh||''}" tabindex="-1"><div class="development-heading"><span class="eyebrow">Карта нашей экспедиции</span><strong>${title}</strong></div><svg class="development-chart" viewBox="0 0 600 300" role="img" aria-label="Остров: ${pieces}">
+      <path class="chart-sea-line" d="M15 109q45-22 90-2M475 90q65-21 110-4M20 224q48-13 83 3M460 259q67-14 119 0M32 240q30-9 48 1M517 107q29-9 58-1"/>
+      <path class="chart-island" d="M90 197q-21-36 12-59l40-20q-7-48 44-57l64 7q27-28 62-8l33 18q66-19 91 21l-2 28q62 14 71 48t-39 45l-45 4q-29 39-79 20l-49-10q-36 31-76 8l-24-19q-62 13-103-26Z"/>
+      <path class="chart-contour" d="M128 173q19-25 63-21t62-34q29-21 70 1t76-4M156 201q46-14 78 8t70-5q50-16 93 4l37-22"/>
+      <g class="chart-trees" aria-hidden="true"><path d="m156 86-13 28h26Zm25 12-12 27h24Zm-42 12-10 23h20Z"/><path d="M156 113v9m25 2v8m-42-1v7"/></g>
+      <g class="chart-mountains" aria-hidden="true"><path d="m332 85 19-34 21 34Zm31 6 22-39 25 39Z"/><path d="m345 61 6 5 6-5m22 1 6 6 7-5"/></g>
+      <path class="chart-road-ghost" d="M123 196Q173 189 221 173T307 152L379 172"/>
+      ${road?'<path class="chart-road" pathLength="1" d="M123 196Q173 189 221 173T307 152L379 172"/>':''}
+      <g class="chart-harbor" aria-hidden="true"><path d="M98 200h38m-24-8v24m13-24v20M96 217q18-5 36 0"/><path d="m105 185 11-19 12 19Z"/></g>
+      ${settlement?'<g class="chart-settlement chart-building"><ellipse class="chart-shadow" cx="253" cy="174" rx="34" ry="9"/><path class="chart-wall" d="M229 144h44v29h-44Z"/><path class="chart-roof" d="m221 145 30-28 30 28Z"/><path class="chart-door" d="M247 173v-17h10v17"/><path class="chart-window" d="M235 150h7v7h-7Zm29 0h6v7h-6Z"/><path class="chart-chimney" d="M264 131v-12h7v19"/></g>':'<circle class="chart-site" cx="251" cy="155" r="15"/>'}
+      ${city?'<g class="chart-city chart-building"><ellipse class="chart-shadow" cx="390" cy="179" rx="51" ry="11"/><path class="chart-wall" d="M351 142h25v32h-25Zm28-26h30v58h-30Zm34 20h24v38h-24Z"/><path class="chart-roof" d="m345 143 18-20 19 20Zm29-26 20-24 20 24Zm33 20 18-22 18 22Z"/><path class="chart-door" d="M387 174v-19h13v19"/><path class="chart-window" d="M359 150h7v8h-7Zm27-26h6v8h-6Zm13 0h6v8h-6Zm-13 15h6v8h-6Zm13 0h6v8h-6Zm22 5h7v8h-7Z"/><path class="chart-flagpole" d="M394 93V66"/><path class="chart-flag" d="M395 66h24l-6 7 6 7h-24Z"/></g>':'<circle class="chart-site" cx="394" cy="143" r="19"/>'}
+      <g class="chart-compass" aria-hidden="true"><circle cx="543" cy="192" r="23"/><path d="m543 159 5 28 28 5-28 5-5 28-5-28-28-5 28-5Z"/><path d="m543 177-5 20 5-5 5-5Z"/></g>
+      <text class="chart-label" x="85" y="245">ТИХАЯ ГАВАНЬ</text>${settlement?'<text class="chart-label" x="217" y="197">НАШ ДОМ</text>':''}${city?'<text class="chart-label" x="359" y="204">НОВЫЙ ГОРОД</text>':''}<text class="chart-north" x="539" y="150">N</text>
+      </svg><figcaption role="status">${fresh?'<span class="build-finished-mark" aria-hidden="true">✓</span>':''}${status}</figcaption></figure>`;
+  }
+  root.QuestMoments={passage,trophies,islandPlan};
+  if(typeof module!=='undefined') module.exports=root.QuestMoments;
+})(globalThis);
+</script>
 <script>(function () {
   'use strict';
-  const C = QUEST_CONTENT, E = QuestEngine.create(C), V = QuestVisual;
+  const C = QUEST_CONTENT, E = QuestEngine.create(C), V = QuestVisual, M = QuestMoments;
   const PUBLISH=typeof QUEST_PUBLISH_CONFIG==='undefined'?{}:QUEST_PUBLISH_CONFIG;
   const demo = new URLSearchParams(location.search).get('demo') === '1';
   const KEY = 'birthday-quest-v2' + (demo ? '-demo' : '');
   const app = document.querySelector('#app');
   let selected = null, state = E.initial(), storageWorks = true, notice = null, printMode = 'qr';
   let base = '', connectionsLoaded = false, connections = [];
+  let freshReward = null, freshBuild = null, freshEnding = false, passageTimer = null;
   const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const paths = {
     star: '<path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/>',
@@ -2083,6 +2304,22 @@ module.exports = QRCode;
   document.querySelector('#demo-return').href=returnUrl.href;
   const btn = (text, action, cls = '', attrs = '') => `<button type="button" class="btn ${cls}" data-action="${action}" ${attrs}>${text}</button>`;
   function artwork() { return V.cover(); }
+  const reducedMotion = () => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  function closePassage() {
+    if (passageTimer !== null) clearTimeout(passageTimer);
+    passageTimer = null;
+    const dialog = document.querySelector('#chapter-passage');
+    if (dialog?.open) dialog.close();
+  }
+  function openPassage(index, preview = false) {
+    closePassage();
+    if (!preview && reducedMotion()) return;
+    const dialog = document.querySelector('#chapter-passage');
+    if (!dialog) return;
+    dialog.innerHTML = M.passage(index, icon);
+    dialog.showModal();
+    if (!preview) passageTimer = setTimeout(closePassage, 1800);
+  }
 
   function flashMarkup() { return notice ? `<div id="notice" role="status" class="notice ${escape(notice.kind)}">${escape(notice.message)}</div>` : '<div id="notice" role="status" class="notice"></div>'; }
   function showNotice(message, kind = 'info') {
@@ -2107,22 +2344,24 @@ module.exports = QRCode;
     const c = C.chapters[resource ? 3 : item.chapter];
     const found = resource && state.collected.includes(item.id);
     const stamp=['ЛИЧНОЕ ПОСЛАНИЕ','СЕКРЕТНО','ВОЛШЕБНАЯ ПОЧТА','ЭКСПЕДИЦИЯ'][resource?3:item.chapter];
-    return `<section class="puzzle screen"><div class="chapter-label eyebrow">${escape(c.label)}</div>${resource ? btn('К острову', 'map', 'quiet back-link') : ''}<div class="chapter-layout"><aside class="chapter-artwork large-artwork">${V.banner(c.theme,escape(c.title),resource?'На неизведанных землях':'Атлас наших приключений')}</aside><article class="puzzle-card"><div class="puzzle-heading"><div class="seal">${resource ? V.resource(item.id,true) : icon(stageIcons[item.id],36)}</div><span class="eyebrow">${resource ? 'Поиск припасов' : 'Послание для тебя'}</span><span class="dispatch-stamp">${stamp}</span></div><h1>${escape(item.title)}</h1><p class="story-text">${escape(item.text)}</p>${found ? `<div class="found-seal">${icon('check',18)} Припасы уже найдены: +${item.amount}</div>${btn('Вернуться к острову','map','secondary wide')}${flashMarkup()}` : entry()+hints(item)}</article></div></section>`;
+    return `<section class="puzzle screen"><div class="chapter-label eyebrow">${escape(c.label)}</div>${resource ? btn('К острову', 'map', 'quiet back-link') : ''}<div class="chapter-layout"><aside class="chapter-artwork large-artwork">${V.banner(c.theme,escape(c.title),resource?'На неизведанных землях':'Атлас наших приключений')}</aside><article class="puzzle-card"><div class="puzzle-heading"><div class="seal">${resource ? V.resource(item.id,true) : icon(stageIcons[item.id],36)}</div><span class="eyebrow">${resource ? 'Поиск припасов' : 'Послание для тебя'}</span><span class="dispatch-stamp">${stamp}</span></div><h1>${escape(item.title)}</h1>${item.id==='final'?M.islandPlan(state.built,freshBuild):''}<p class="story-text">${escape(item.text)}</p>${found ? `<div class="found-seal">${icon('check',18)} Припасы уже найдены: +${item.amount}</div>${btn('Вернуться к острову','map','secondary wide')}${flashMarkup()}` : entry()+hints(item)}</article></div></section>`;
   }
 
-  function reward() {
+  function reward(reveal = freshReward) {
     const r = C.rewards.find(x => x.id === state.reward);
     const c = C.chapters[C.rewards.indexOf(r)];
+    const revealClass = reveal === r.id ? ' is-new' : '';
+    const stamp = `<div class="reward-stamp">${icon('check',18)} Тайна раскрыта</div>`;
     if (r.id==='colt') {
       const hasPortrait=typeof QUEST_VISUAL_ASSETS!=='undefined' && QUEST_VISUAL_ASSETS.wanted;
-      return `<section class="reward reward-wanted screen"><div class="wanted-side">${V.wanted(hasPortrait)}</div><div class="reward-copy"><div class="eyebrow">Операция завершена</div><div class="gift-label" style="margin-top:18px">Сокровище ${state.rewards.length} из 4 · ${escape(r.gift)}</div><h1>${escape(r.title)}</h1><p class="prose">${escape(r.text)}</p><p class="transition-note">${escape(r.transition)}</p>${btn('Продолжить','continue')}${flashMarkup()}</div></section>`;
+      return `<section class="reward reward-wanted screen${revealClass}"><div class="wanted-side">${V.wanted(hasPortrait)}</div><div class="reward-copy">${stamp}<div class="eyebrow">Операция завершена</div><div class="gift-label" style="margin-top:18px">Сокровище ${state.rewards.length} из 4 · ${escape(r.gift)}</div><h1>${escape(r.title)}</h1><p class="prose">${escape(r.text)}</p><p class="transition-note">${escape(r.transition)}</p>${btn('Продолжить','continue')}${flashMarkup()}</div></section>`;
     }
-    return `<section class="reward reward-with-art screen"><div class="reward-scene large-artwork">${V.banner(c.theme,escape(c.title),'Ещё одна страница нашей истории')}</div><div class="reward-text"><div class="eyebrow">Достижение разблокировано</div><div class="reward-medal">${icon(r.icon,64)}</div><div class="gift-label">Сокровище ${state.rewards.length} из 4 · ${escape(r.gift)}</div><h1>${escape(r.title)}</h1><p class="prose">${escape(r.text)}</p><p class="transition-note">${escape(r.transition)}</p>${btn('Продолжить','continue')}${flashMarkup()}</div></section>`;
+    return `<section class="reward reward-with-art screen${revealClass}"><div class="reward-scene large-artwork">${V.banner(c.theme,escape(c.title),'Ещё одна страница нашей истории')}</div><div class="reward-text">${stamp}<div class="eyebrow">Достижение разблокировано</div><div class="reward-medal">${icon(r.icon,64)}</div><div class="gift-label">Сокровище ${state.rewards.length} из 4 · ${escape(r.gift)}</div><h1>${escape(r.title)}</h1><p class="prose">${escape(r.text)}</p><p class="transition-note">${escape(r.transition)}</p>${btn('Продолжить','continue')}${flashMarkup()}</div></section>`;
   }
 
-  function island() {
+  function island(buildEffect = freshBuild) {
     const count = state.collected.length, stock = E.inventory(state), next = C.buildings[state.built.length];
-    return `<section class="island screen"><div class="island-illustration large-artwork">${V.banner('island','За новым горизонтом','Глава IV · Экспедиция')}</div><div class="island-body"><div class="island-header"><h1>Неизведанный остров</h1><p class="muted">Пять ресурсов спрятаны где-то рядом. Выбирай любую землю, читай её загадку и отправляйся на поиски.</p></div><div class="island-map-frame"><div class="resource-map" aria-label="Земли острова">${C.resources.map(r => `<button class="tile terrain-${r.id} ${state.collected.includes(r.id) ? 'found' : ''}" data-action="resource" data-id="${r.id}" aria-label="${r.title}, ${state.collected.includes(r.id) ? 'найдено' : 'исследовать'}"><span class="tile-content">${V.resource(r.id)}<strong>${r.title}</strong><small>${state.collected.includes(r.id) ? '✓ Найдено' : 'Исследовать'}</small></span></button>`).join('')}</div></div><div class="eyebrow" style="text-align:center">Исследовано земель: ${count} / 5</div><div class="inventory" aria-label="Запасы ресурсов">${C.resources.map(r => `<div class="stock" title="${r.title}">${V.resource(r.id,true)}<span class="sr-only">${r.title}: </span>${stock[r.id]}</div>`).join('')}</div>${count === 5 ? flashMarkup() : ''}<div class="construction"><div class="build-track">${C.buildings.map(b => `<div class="${state.built.includes(b.id) ? 'done' : ''}">${icon(state.built.includes(b.id) ? 'check' : b.icon,21)}${b.title}</div>`).join('')}</div><h2>${count < 5 ? 'Сначала — припасы' : 'Построить: '+next.title}</h2><p class="build-description">${count < 5 ? 'Найди все пять видов ресурсов. Затем проложи дорогу, основай поселение и преврати его в город.' : next.text}</p>${count === 5 ? `<div class="cost">${Object.entries(next.cost).map(([id,n]) => `<span>${V.resource(id,true)} ${n} ${E.resources.get(id).title.toLowerCase()}</span>`).join('')}</div>${btn('Построить '+next.title.toLowerCase(),'build','wide',`data-id="${next.id}"`)}` : '<p class="small muted" style="margin-bottom:0">Одна найденная карточка даёт весь запас своего ресурса.</p>'}</div>${count < 5 ? `<div class="divider"></div><div class="small muted">Уже нашла карточку, но открыта карта?</div>${entry()}` : ''}</div></section>`;
+    return `<section class="island screen"><div class="island-illustration large-artwork">${V.banner('island','За новым горизонтом','Глава IV · Экспедиция')}</div><div class="island-body"><div class="island-header"><h1>Неизведанный остров</h1><p class="muted">Пять ресурсов спрятаны где-то рядом. Выбирай любую землю, читай её загадку и отправляйся на поиски.</p></div><div class="island-map-frame"><div class="resource-map" aria-label="Земли острова">${C.resources.map(r => `<button class="tile terrain-${r.id} ${state.collected.includes(r.id) ? 'found' : ''}" data-action="resource" data-id="${r.id}" aria-label="${r.title}, ${state.collected.includes(r.id) ? 'найдено' : 'исследовать'}"><span class="tile-content">${V.resource(r.id)}<strong>${r.title}</strong><small>${state.collected.includes(r.id) ? '✓ Найдено' : 'Исследовать'}</small></span></button>`).join('')}</div></div><div class="eyebrow" style="text-align:center">Исследовано земель: ${count} / 5</div><div class="inventory" aria-label="Запасы ресурсов">${C.resources.map(r => `<div class="stock" title="${r.title}">${V.resource(r.id,true)}<span class="sr-only">${r.title}: </span>${stock[r.id]}</div>`).join('')}</div>${count === 5 ? flashMarkup() : ''}${M.islandPlan(state.built,buildEffect)}<div class="construction"><div class="build-track">${C.buildings.map(b => `<div class="${state.built.includes(b.id) ? 'done' : ''}">${icon(state.built.includes(b.id) ? 'check' : b.icon,21)}${b.title}</div>`).join('')}</div><h2>${count < 5 ? 'Сначала — припасы' : next?'Построить: '+next.title:'Город построен'}</h2><p class="build-description">${count < 5 ? 'Найди все пять видов ресурсов. Затем проложи дорогу, основай поселение и преврати его в город.' : next?next.text:'Наш остров обрёл свой город. Пора открыть новый горизонт.'}</p>${count === 5 && next ? `<div class="cost">${Object.entries(next.cost).map(([id,n]) => `<span>${V.resource(id,true)} ${n} ${E.resources.get(id).title.toLowerCase()}</span>`).join('')}</div>${btn('Построить '+(next.id==='road'?'дорогу':next.title.toLowerCase()),'build','wide',`data-id="${next.id}"`)}` : '<p class="small muted" style="margin-bottom:0">Одна найденная карточка даёт весь запас своего ресурса.</p>'}</div>${count < 5 ? `<div class="divider"></div><div class="small muted">Уже нашла карточку, но открыта карта?</div>${entry()}` : ''}</div></section>`;
   }
 
   function achievements(locked = false) {
@@ -2133,17 +2372,27 @@ module.exports = QRCode;
   }
   function ending() {
     const memory=V.finale();
-    return `<section class="ending screen"><div class="reward-medal">${icon('heart',60)}</div><div class="eyebrow">Все четыре мира открыты</div><h1>С днём рождения,<br>любимая!</h1><div class="ending-body ${memory?'has-memory':''}">${memory}<div class="ending-letter"><p class="prose">${escape(C.ending)}</p></div></div>${achievements()}<p class="small muted">Приключение завершено. А наша история продолжается.</p></section>`;
+    return `<section class="ending screen${freshEnding?' is-new':''}"><div class="reward-medal">${icon('heart',60)}</div><div class="eyebrow">Все четыре мира открыты</div><h1>С днём рождения,<br>любимая!</h1><div class="ending-body ${memory?'has-memory':''}">${memory}<div class="ending-letter"><p class="prose">${escape(C.ending)}</p></div></div>${achievements()}<p class="small muted">Приключение завершено. А наша история продолжается.</p></section>`;
   }
   function applyAction(action) {
     const result = E.transition(state, action);
     if (!result.changed) { showNotice(result.message, result.kind); return false; }
-    const previousPhase = state.phase;
+    const previousPhase = state.phase, previousChapter = chapter(), previousReward = state.reward;
+    closePassage();
+    freshReward = result.state.reward && result.state.reward !== previousReward ? result.state.reward : null;
+    freshBuild = action.type === 'build' ? action.id : null;
+    freshEnding = action.type === 'continue' && result.state.phase === 'epilogue';
     state = result.state; storeState();
     notice = result.message ? {message:result.message,kind:result.kind} : null;
     if (action.type === 'code') selected = null;
     render();
-    if (previousPhase !== state.phase || action.type === 'continue') window.scrollTo(0,0);
+    if (action.type === 'build') {
+      const map=document.querySelector('#island-development');
+      map?.focus?.({preventScroll:true});
+      map?.scrollIntoView?.({block:'center',behavior:reducedMotion()?'instant':'smooth'});
+    }
+    else if (previousPhase !== state.phase || action.type === 'continue') window.scrollTo(0,0);
+    if ((action.type==='start' || action.type==='continue') && state.phase!=='epilogue' && (previousPhase==='intro' || previousChapter!==chapter())) openPassage(chapter());
     return true;
   }
   function render() {
@@ -2172,23 +2421,33 @@ module.exports = QRCode;
   }
   function renderDesign() {
     const selectedView=new URLSearchParams(location.hash.slice(1)).get('design') || 'intro';
-    const views=[['intro','Начало'],['castle','Королевство'],['heist','Ограбление'],['magic','Магия'],['island','Остров'],['wanted','WANTED'],['ending','Финал']];
+    const views=[['intro','Начало'],['castle','Королевство'],['heist','Ограбление'],['magic','Магия'],['island','Остров'],['gift','Награда'],['wanted','WANTED'],['ending','Финал']];
     const liveState=state;
     state=E.initial();state.phase='carc';
     let content,theme='castle';
     if (selectedView==='heist') {state.phase='gta';theme='heist';content=puzzle(E.stages.get('gta'));}
     else if (selectedView==='magic') {state.phase='wand';theme='magic';content=puzzle(E.stages.get('wand'));}
-    else if (selectedView==='island') {state.phase='island';theme='island';state.collected=['wood','brick'];content=island();}
+    else if (selectedView.startsWith('island')) {
+      state.phase='island';theme='island';
+      const builtId=selectedView.slice(7), level=C.buildings.findIndex(b=>b.id===builtId)+1;
+      state.collected=level?C.resources.map(r=>r.id):['wood','brick'];
+      state.built=C.buildings.slice(0,level).map(b=>b.id);content=island(level?builtId:null);
+    }
     else if (selectedView==='castle') content=puzzle(E.stages.get('carc'));
-    else if (selectedView==='wanted') {state.phase='wand';state.rewards=['badge','colt'];state.reward='colt';theme='heist';content=reward();}
+    else if (selectedView==='gift') {state.phase='gta';state.rewards=['badge'];state.reward='badge';content=reward('badge');}
+    else if (selectedView==='wanted') {state.phase='wand';state.rewards=['badge','colt'];state.reward='colt';theme='heist';content=reward('colt');}
     else if (selectedView==='ending') {state.phase='epilogue';state.rewards=C.rewards.map(x=>x.id);theme='ending';content=ending();}
     else {state.phase='intro';content=intro();}
     state=liveState;
+    const viewTab=selectedView.startsWith('island')?'island':selectedView;
+    const transitionIndex=C.chapters.findIndex(c=>c.theme===theme);
+    const effects=(selectedView!=='intro' && selectedView!=='ending'?btn('Показать переход главы','preview-passage','secondary',`data-id="${transitionIndex}"`):'')+(['gift','wanted'].includes(selectedView)?btn('Повторить появление награды','design-replay','secondary'):'')+(viewTab==='island'?C.buildings.map(b=>btn(b.title,'design-view','secondary',`data-id="island-${b.id}"`)).join(''):'');
     document.body.dataset.theme=theme;document.body.dataset.page='design';
     document.querySelector('#journal-button').hidden=true;
     document.querySelector('#chapter-progress').innerHTML='';
     document.title='Оформление приключения';
-    app.innerHTML=`<div class="design-toolbar"><div><span class="eyebrow">Атлас наших приключений</span><p>Просмотр оформления · прогресс квеста не меняется</p></div>${btn('К подготовке','play-admin','secondary')}<div class="design-tabs">${views.map(([id,label])=>`<button type="button" data-action="design-view" data-id="${id}" class="${id===selectedView?'selected':''}" aria-pressed="${id===selectedView}">${label}</button>`).join('')}</div></div><div class="design-preview" inert>${content}</div>`;
+    app.innerHTML=`<div class="design-toolbar"><div><span class="eyebrow">Атлас наших приключений</span><p>Просмотр оформления · прогресс квеста не меняется</p></div>${btn('К подготовке','play-admin','secondary')}<div class="design-tabs">${views.map(([id,label])=>`<button type="button" data-action="design-view" data-id="${id}" class="${id===viewTab?'selected':''}" aria-pressed="${id===viewTab}">${label}</button>`).join('')}</div><div class="design-effects">${effects}</div></div><div class="design-preview" inert>${content}</div>`;
+    if (new URLSearchParams(location.hash.slice(1)).get('transition')==='1' && selectedView!=='intro' && selectedView!=='ending') openPassage(transitionIndex,true);
   }
   const allCards = () => [...C.stages.slice(0,6), ...C.resources, C.stages[6]];
   function renderAdmin() {
@@ -2232,7 +2491,7 @@ module.exports = QRCode;
   }
   function journal() {
     const dialog=document.querySelector('#journal');
-    dialog.innerHTML=`<button class="icon-button dialog-close" data-action="close-journal" aria-label="Закрыть">${icon('close',22)}</button><div class="eyebrow">Твои сокровища</div><h2>Дневник приключения</h2><p class="muted">Найдено сокровищ: ${state.rewards.length} / 4</p>${achievements(true)}<p class="dialog-note">${storageWorks?'Прогресс сохраняется автоматически в этом браузере.':'Сохранение в браузере недоступно. Не закрывай страницу до конца игры.'}</p>${btn('Продолжить путешествие','close-journal','wide secondary')}`;
+    dialog.innerHTML=`<button class="icon-button dialog-close" data-action="close-journal" aria-label="Закрыть">${icon('close',22)}</button><div class="eyebrow">Наши маленькие истории</div><h2>Дневник приключения</h2><p class="muted">Собрано памятных знаков: ${state.rewards.length} / 4</p>${M.trophies(state.rewards,icon)}<p class="dialog-note">${storageWorks?'Прогресс сохраняется автоматически в этом браузере.':'Сохранение в браузере недоступно. Не закрывай страницу до конца игры.'}</p>${btn('Продолжить путешествие','close-journal','wide secondary')}`;
     if (!dialog.open) dialog.showModal();
   }
   function exportProgress() {
@@ -2251,6 +2510,9 @@ module.exports = QRCode;
   document.addEventListener('click',event=>{
     const control=event.target.closest('[data-action]'); if (!control) return;
     const a=control.dataset.action,id=control.dataset.id;
+    if (a==='dismiss-passage') {closePassage();return;}
+    if (a==='preview-passage' && location.hash.startsWith('#design')) {openPassage(Number(id),true);return;}
+    if (a==='design-replay' && location.hash.startsWith('#design')) {renderDesign();return;}
     if (a==='design-view') {location.hash='design='+id;return;}
     if (a==='design') {location.hash='design=intro';return;}
     if (a==='play-admin') {location.hash='admin';return;}
@@ -2258,8 +2520,8 @@ module.exports = QRCode;
     if (a==='start'||a==='continue') applyAction({type:a});
     else if (a==='hint') applyAction({type:'hint',id});
     else if (a==='build') applyAction({type:'build',id});
-    else if (a==='resource') {selected=id;notice=null;render();window.scrollTo(0,0);}
-    else if (a==='map') {selected=null;notice=null;render();}
+    else if (a==='resource') {selected=id;notice=null;freshBuild=null;render();window.scrollTo(0,0);}
+    else if (a==='map') {selected=null;notice=null;freshBuild=null;render();}
     else if (a==='journal') journal();
     else if (a==='close-journal') document.querySelector('#journal').close();
     else if (a==='play') {location.hash='';}
@@ -2294,6 +2556,8 @@ module.exports = QRCode;
     } catch {adminNotice('Не удалось прочитать резервную копию квеста.','error');}
   });
   function route() {
+    closePassage();
+    freshReward=null;freshBuild=null;freshEnding=false;
     const hash=location.hash;
     if (hash.startsWith('#design')) {render();return;}
     if (hash==='#admin') {render();return;}
@@ -2313,7 +2577,7 @@ module.exports = QRCode;
   window.addEventListener('hashchange',route);
   window.addEventListener('storage',event=>{
     if (event.key===KEY) {
-      try {state=E.normalize(JSON.parse(event.newValue));selected=null;notice=null;render();} catch {}
+      try {closePassage();freshReward=null;freshBuild=null;freshEnding=false;state=E.normalize(JSON.parse(event.newValue));selected=null;notice=null;render();} catch {}
     }
   });
   route();
