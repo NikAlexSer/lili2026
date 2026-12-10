@@ -50,6 +50,11 @@
   function photoButton(key,content) {
     return `<button type="button" class="photo-open" data-action="open-photo" data-photo="${key}" aria-label="Открыть фотографию: ${photos[key].title}"><span class="photo-picture">${content}</span><span class="photo-open-label" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6M3 3l7 7m11-7-7 7M3 21l7-7m11 7-7-7"/></svg>Открыть</span></button>`;
   }
+  function episodePhoto(episode) {
+    const scene=episodes[episode], key='story-'+episode, photo=photos[key];
+    if (!scene || !photo?.viewBox || !root.QUEST_VISUAL_ASSETS?.story?.[scene.world]) return '';
+    return photoButton(key,`<svg viewBox="${photo.viewBox}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${photo.title}"><use href="#${photo.id}"/></svg>`);
+  }
   function atlas(world='all',className='') {
     return `<svg class="atlas-scene ${className}" viewBox="${views[world] || views.all}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#atlas-painting"/></svg>`;
   }
@@ -65,7 +70,9 @@
     const hasPortrait=!!root.QUEST_VISUAL_ASSETS?.portraits?.[world];
     const portrait=hasPortrait?`<div class="chapter-person ${story?'story-frame':''}">${photoButton(key,`<svg viewBox="${photo.viewBox||'0 0 800 1000'}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${photo.title}"><use href="#${photo.id}"/></svg>`)}</div>`:'';
     const memory=scene && root.QUEST_VISUAL_ASSETS?.memories?.[scene.memory];
-    const snapshot=memory?`<button type="button" class="scene-memory" data-action="open-photo" data-photo="memory-${scene.memory}"><span class="memory-mark" aria-hidden="true">♡</span><span><small>Из наших настоящих приключений</small><strong>${memories[scene.memory]}</strong></span><span aria-hidden="true">↗</span></button>`:'';
+    const memorySource=memory && photos['memory-'+scene.memory]?.src;
+    const thumbnail=memorySource?`<img class="memory-thumbnail" src="${memorySource}" width="54" height="72" alt="" loading="lazy" decoding="async">`:'<span class="memory-mark" aria-hidden="true">♡</span>';
+    const snapshot=memory?`<button type="button" class="scene-memory" data-action="open-photo" data-photo="memory-${scene.memory}">${thumbnail}<span><small>Из наших настоящих приключений</small><strong>${memories[scene.memory]}</strong></span><span aria-hidden="true">↗</span></button>`:'';
     return `<div class="chapter-scene scene-${world} ${hasPortrait?'has-portrait':''}" data-episode="${episode||world}">${atlas(world)}<div class="scene-shade"></div><div class="scene-caption"><span>${label}</span><strong>${scene?.title||title}</strong></div>${portrait}<span class="scene-coordinate" aria-hidden="true">✦</span>${snapshot}</div>`;
   }
   function resource(id,small=false) {
@@ -88,6 +95,6 @@
     const original=!!root.QUEST_VISUAL_ASSETS.endingOriginal;
     return `<figure class="ending-memory ${original?'memory-original':''}">${photoButton('ending',`<svg viewBox="0 0 ${original?'750':'800'} 1000" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Наши совместные приключения: исходная фотография пары после соревнования по стрельбе из лука"><use href="#ending-painting"/></svg>`)}<figcaption>Мой любимый напарник по приключениям</figcaption></figure>`;
   }
-  root.QuestVisual={atlas,ornament,cover,banner,resource,wanted,finale,photos,episodes,memories};
+  root.QuestVisual={atlas,ornament,cover,banner,resource,wanted,finale,photos,episodes,memories,episodePhoto};
 })(globalThis);
 

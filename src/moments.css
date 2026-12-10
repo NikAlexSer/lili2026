@@ -203,6 +203,15 @@
 @media print{.chapter-passage,.development-map,.keepsake-collection,.photo-viewer,.photo-open-label{display:none!important}}
 @media screen {
   .chapter-person.story-frame .photo-picture>svg{aspect-ratio:1!important;height:auto}
+  .passage-sheet.has-illustration{padding-top:23px}
+  .has-illustration .passage-artifact{margin-bottom:15px}
+  .passage-photo{width:min(270px,100%);margin:0 auto 19px;border:5px solid #fff7e3;box-shadow:0 6px 21px #33271b30}
+  .passage-photo .photo-picture>svg{aspect-ratio:1}
+  .has-illustration h2{font-size:36px;margin:12px 0 14px}
+  .has-illustration>p{font-size:22px}
+  .memory-thumbnail{display:block;flex-shrink:0;width:54px;height:72px;object-fit:contain;background:#ffffff08;border:2px solid #eadcba66;border-radius:2px;transform:rotate(-3deg)}
+  @media(max-width:480px){.passage-sheet.has-illustration{padding:22px 22px 17px}.passage-photo{width:min(230px,100%);margin-bottom:17px}.has-illustration h2{font-size:31px}.has-illustration>p{font-size:21px}.memory-thumbnail{width:48px;height:64px}}
+  @media(max-height:650px){.has-illustration .passage-photo{width:160px;margin-bottom:12px}.has-illustration h2{font-size:28px}.has-illustration>p{font-size:20px}.has-illustration .passage-artifact{margin-bottom:10px}}
   .photo-stage>svg{display:block;flex-shrink:0;width:100%;height:100%;max-width:100%;max-height:100%;cursor:zoom-in;overflow:hidden;user-select:none}
   .photo-viewer[data-zoomed=true] .photo-stage>svg{width:200%;height:auto;aspect-ratio:1;max-width:none;max-height:none;cursor:zoom-out}
   .scene-memory{order:2;display:flex;align-items:center;gap:12px;width:100%;min-height:72px;text-align:left;padding:14px 20px;border:0;border-top:1px solid var(--line);background:#ffffff05;color:var(--ink);cursor:zoom-in}

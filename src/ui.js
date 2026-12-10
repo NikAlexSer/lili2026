@@ -97,6 +97,15 @@
     dialog.innerHTML = M.passage(index, icon);
     dialog.showModal();
   }
+  function openDiscovery(id) {
+    const html=M.discovery(id);
+    if (!html) return;
+    closePassage();
+    const dialog=document.querySelector('#chapter-passage');
+    if (!dialog) return;
+    dialog.innerHTML=html;
+    dialog.showModal();
+  }
 
   function flashMarkup() { return notice ? `<div id="notice" role="status" class="notice ${escape(notice.kind)}">${escape(notice.message)}</div>` : '<div id="notice" role="status" class="notice"></div>'; }
   function showNotice(message, kind = 'info') {
@@ -170,6 +179,7 @@
     }
     else if (previousPhase !== state.phase || action.type === 'continue') window.scrollTo(0,0);
     if ((action.type==='start' || action.type==='continue') && state.phase!=='epilogue' && (previousPhase==='intro' || previousChapter!==chapter())) openPassage(chapter());
+    else if (action.type==='code' && previousPhase==='wand' && state.reward==='stylus') openDiscovery('wand');
     return true;
   }
   function render() {

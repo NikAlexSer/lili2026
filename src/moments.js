@@ -15,7 +15,13 @@
   function passage(index, icon) {
     const p=passages[index];
     if (!p) return '';
-    return `<div class="passage-sheet passage-${p.world}"><div class="passage-edge" aria-hidden="true"></div><div class="passage-artifact">${p.artifact}</div><div class="passage-emblem" aria-hidden="true">${icon(p.icon,68)}</div><div class="eyebrow">${p.eyebrow}</div><h2 id="passage-title">${p.title}</h2><p>${p.note}</p><button class="passage-skip" type="button" data-action="dismiss-passage">Открыть главу <span aria-hidden="true">→</span></button></div>`;
+    const photo=root.QuestVisual?.episodePhoto(['castle-trail','heist-window','magic-potions','brick'][index]);
+    return `<div class="passage-sheet passage-${p.world} ${photo?'has-illustration':''}"><div class="passage-edge" aria-hidden="true"></div><div class="passage-artifact">${p.artifact}</div>${photo?`<div class="passage-photo">${photo}</div>`:`<div class="passage-emblem" aria-hidden="true">${icon(p.icon,68)}</div>`}<div class="eyebrow">${p.eyebrow}</div><h2 id="passage-title">${p.title}</h2><p>${p.note}</p><button class="passage-skip" type="button" data-action="dismiss-passage">Открыть главу <span aria-hidden="true">→</span></button></div>`;
+  }
+  function discovery(id) {
+    if(id!=='wand')return '';
+    const photo=root.QuestVisual?.episodePhoto('magic-wand');
+    return `<div class="passage-sheet passage-magic discovery-sheet ${photo?'has-illustration':''}"><div class="passage-edge" aria-hidden="true"></div><div class="passage-artifact">Личная находка</div>${photo?`<div class="passage-photo">${photo}</div>`:''}<div class="eyebrow">Магия нашла свою хозяйку</div><h2 id="passage-title">Палочка выбрала тебя</h2><p>Ещё мгновение — и твои идеи оживут.</p><button class="passage-skip" type="button" data-action="dismiss-passage">Рассмотреть находку <span aria-hidden="true">→</span></button></div>`;
   }
   function trophies(rewards, icon) {
     return `<div class="keepsake-collection">${keepsakes.map((k,i)=>{
@@ -43,6 +49,7 @@
       <text class="chart-label" x="85" y="245">ТИХАЯ ГАВАНЬ</text>${settlement?'<text class="chart-label" x="217" y="197">НАШ ДОМ</text>':''}${city?'<text class="chart-label" x="359" y="204">НОВЫЙ ГОРОД</text>':''}<text class="chart-north" x="539" y="150">N</text>
       </svg><figcaption role="status">${fresh?'<span class="build-finished-mark" aria-hidden="true">✓</span>':''}${status}</figcaption></figure>`;
   }
-  root.QuestMoments={passage,trophies,islandPlan};
+  root.QuestMoments={passage,discovery,trophies,islandPlan};
   if(typeof module!=='undefined') module.exports=root.QuestMoments;
 })(globalThis);
+

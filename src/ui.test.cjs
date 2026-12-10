@@ -25,7 +25,7 @@ function fixture(href='http://192.168.1.10:8080/',store=new Map(),publish={},red
   for(const id of ['portrait-castle','portrait-heist','portrait-magic','portrait-island','wanted-painting','ending-painting','atlas-painting','story-castle','story-heist','story-magic','story-island','memory-forest','memory-tower','memory-submarine','memory-potions','memory-fountain','memory-lake','memory-mountain']){const image=new Element(id);image.setAttribute('href','./assets/'+id+'.webp');ids.set(id,image);}
   const document={body:{dataset:{}},querySelector:s=>ids.get(s.slice(1))||null,addEventListener:(n,f)=>events[n]=f,createElement:()=>new Element()};
   const location=new URL(href);
-  const context={QUEST_PUBLISH_CONFIG:publish,QUEST_VISUAL_ASSETS:{wanted:true,wantedPoster:true,ending:true,endingOriginal:true,portraits:{castle:true,heist:true,magic:true,island:true},story:{castle:true,heist:true,magic:true,island:true},memories:{forest:true,tower:true,submarine:true,potions:true,fountain:true,lake:true,mountain:true}},document,location,URL,URLSearchParams,Blob,console,confirm:()=>true,setTimeout:f=>{timers.set(++timerId,f);return timerId;},clearTimeout:id=>timers.delete(id),localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)},history:{replaceState:(_a,_b,url)=>{location.href=new URL(url,location.href).href;}},fetch:()=>Promise.resolve({ok:false}),window:{matchMedia:()=>({matches:reduced}),scrollTo(){},print(){context.printed=true;},addEventListener:(n,f)=>windowEvents[n]=f}};
+  const context={QUEST_PUBLISH_CONFIG:publish,QUEST_VISUAL_ASSETS:{wanted:true,wantedPoster:true,ending:true,endingOriginal:true,portraits:{castle:true,heist:true,magic:true,island:true},story:{castle:true,heist:true,magic:true,island:true},memories:Object.fromEntries(['forest','tower','submarine','potions','fountain','lake','mountain'].map(key=>[key,'./assets/memories/'+key+'.jpg']))},document,location,URL,URLSearchParams,Blob,console,confirm:()=>true,setTimeout:f=>{timers.set(++timerId,f);return timerId;},clearTimeout:id=>timers.delete(id),localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)},history:{replaceState:(_a,_b,url)=>{location.href=new URL(url,location.href).href;}},fetch:()=>Promise.resolve({ok:false}),window:{matchMedia:()=>({matches:reduced}),scrollTo(){},print(){context.printed=true;},addEventListener:(n,f)=>windowEvents[n]=f}};
   context.globalThis=context;vm.createContext(context);
   for(const file of ['content.js','engine.js','qr.js','visuals.js','moments.js','ui.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,file),'utf8'),context,{filename:file});
   return {
@@ -238,7 +238,7 @@ test('episode viewer isolates the selected frame and all seven originals stay op
   f.click('zoom-photo');assert.equal(f.ids.get('photo-viewer').dataset.zoomed,'true');f.click('close-photo');
   for(const key of ['forest','tower','submarine','potions','fountain','lake','mountain']) {
     f.click('open-photo','memory-'+key);assert.equal(f.ids.get('photo-viewer').open,true);
-    assert.equal(f.ids.get('photo-image').getAttribute('src'),'./assets/memory-'+key+'.webp');f.click('close-photo');
+    assert.equal(f.ids.get('photo-image').getAttribute('src'),'./assets/memories/'+key+'.jpg');f.click('close-photo');
   }
   assert.equal(JSON.stringify([...f.store]),saved);
 });
@@ -252,5 +252,42 @@ test('every episode preview is read only and uses the corresponding scene and me
     assert.doesNotMatch(f.html(),/<button disabled[^>]*class="scene-memory"/);
     assert.equal(JSON.stringify([...f.store]),saved);
   }
+});
+
+test('normal play reaches all sixteen frames and visibly includes all seven new photos',()=>{
+  const f=fixture(), frames=new Set(), originals=new Set(), V=f.context.QuestVisual;
+  function capture() {
+    const gate=f.ids.get('chapter-passage');
+    const html=f.html()+(gate.open?gate.innerHTML:'');
+    for(const [,key]of html.matchAll(/data-photo="([^"]+)"/g)) {
+      const photo=V.photos[key];if(photo?.viewBox)frames.add(photo.id+'|'+photo.viewBox);
+      if(key.startsWith('memory-')) {
+        originals.add(key.slice(7));assert.match(html,new RegExp('src="\\./assets/memories/'+key.slice(7)+'\\.jpg"'));
+      }
+    }
+    if(gate.open){f.click('dismiss-passage');assert.equal(gate.open,false);}
+  }
+  f.click('start');capture();
+  for(const code of ['1842','7315']){f.code(code);capture();}
+  f.click('continue');capture();
+  for(const code of ['5029','8961','2437']){f.code(code);capture();}
+  f.click('continue');capture();f.code('6148');capture();f.click('continue');capture();
+  for(const [id,code]of [['wood','3752'],['brick','9284'],['ore','4619'],['grain','7536'],['wool','2085']]) {
+    f.click('resource',id);capture();f.code(code);capture();
+  }
+  for(const id of ['road','settlement','city']){f.click('build',id);capture();}
+  f.code('9473');capture();f.click('continue');capture();
+  assert.equal(f.state().phase,'epilogue');assert.equal(frames.size,16);
+  assert.deepEqual([...originals].sort(),['forest','tower','submarine','potions','fountain','lake','mountain'].sort());
+});
+
+test('wand discovery waits for dismissal and never consumes the following chapter action',()=>{
+  const f=fixture();f.click('start');f.code('1842');f.code('7315');f.click('continue');
+  for(const code of ['5029','8961','2437'])f.code(code);f.click('continue');f.click('dismiss-passage');
+  f.code('6148');const gate=f.ids.get('chapter-passage'),saved=f.state();
+  assert.equal(gate.open,true);assert.match(gate.innerHTML,/data-photo="story-magic-wand"/);
+  f.flushTimers();assert.equal(gate.open,true);f.click('dismiss-passage');
+  assert.deepEqual(f.state(),saved);assert.equal(f.state().reward,'stylus');
+  f.click('continue');assert.equal(f.state().phase,'island');assert.equal(gate.open,true);
 });
 
