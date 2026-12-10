@@ -1,4 +1,4 @@
-/* Brief chapter openings, keepsakes and an island that remembers its buildings. */
+/* Chapter openings, keepsakes and an island that remembers its buildings. */
 @media screen {
   .chapter-passage{padding:0;border:0;background:transparent;color:#493e2c;width:min(560px,calc(100% - 36px));max-height:calc(100dvh - 36px);overflow:auto;scrollbar-width:none;box-shadow:0 35px 100px #0007}
   .chapter-passage::backdrop{background:#071613d9;backdrop-filter:blur(5px)}
@@ -12,7 +12,6 @@
   .passage-sheet>p{font:23px/1.4 var(--hand);max-width:360px;margin:0 auto 15px}
   .passage-skip{display:inline-flex;gap:16px;align-items:center;justify-content:center;min-height:44px;padding:9px 17px;border:0;border-radius:3px;background:transparent;color:inherit;font-size:12px;letter-spacing:.5px}
   .passage-skip:hover{background:#6b502b12}.passage-skip:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
-  .passage-progress{position:absolute;inset:auto 0 0;height:3px;background:currentColor;opacity:.35;transform-origin:left;animation:passage-time 1.8s linear both}
   .passage-castle h2{font-family:'Quest Medieval',var(--serif);font-weight:400}
   .passage-castle .passage-emblem{animation:parchment-open .7s ease-out both}
   .passage-heist{background-color:#dcc7a0;border-left:8px double #9a7948;border-right:8px double #9a7948;background-image:linear-gradient(90deg,transparent 49.7%,#7b62301b 50%,transparent 50.3%);color:#58422f}
@@ -87,7 +86,6 @@
   .design-effects{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}.design-effects .btn{font-size:12px;min-height:42px;padding:10px 14px}
   .design-preview .reward,.design-preview .ending{animation:none}
   @keyframes passage-arrive{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
-  @keyframes passage-time{from{transform:scaleX(0)}to{transform:scaleX(1)}}
   @keyframes parchment-open{from{clip-path:inset(48% 0)}to{clip-path:inset(0)}}
   @keyframes train-arrives{from{opacity:0;transform:translateX(-65px)}to{opacity:1;transform:translateX(0)}}
   @keyframes ink-appears{from{opacity:0;filter:blur(5px)}to{opacity:1;filter:blur(0)}}

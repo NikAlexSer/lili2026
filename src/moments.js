@@ -15,7 +15,7 @@
   function passage(index, icon) {
     const p=passages[index];
     if (!p) return '';
-    return `<div class="passage-sheet passage-${p.world}"><div class="passage-edge" aria-hidden="true"></div><div class="passage-artifact">${p.artifact}</div><div class="passage-emblem" aria-hidden="true">${icon(p.icon,68)}</div><div class="eyebrow">${p.eyebrow}</div><h2 id="passage-title">${p.title}</h2><p>${p.note}</p><button class="passage-skip" type="button" data-action="dismiss-passage">Открыть главу <span aria-hidden="true">→</span></button><div class="passage-progress" aria-hidden="true"></div></div>`;
+    return `<div class="passage-sheet passage-${p.world}"><div class="passage-edge" aria-hidden="true"></div><div class="passage-artifact">${p.artifact}</div><div class="passage-emblem" aria-hidden="true">${icon(p.icon,68)}</div><div class="eyebrow">${p.eyebrow}</div><h2 id="passage-title">${p.title}</h2><p>${p.note}</p><button class="passage-skip" type="button" data-action="dismiss-passage">Открыть главу <span aria-hidden="true">→</span></button></div>`;
   }
   function trophies(rewards, icon) {
     return `<div class="keepsake-collection">${keepsakes.map((k,i)=>{

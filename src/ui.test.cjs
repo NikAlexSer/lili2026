@@ -119,24 +119,27 @@ test('Pages subdirectory supports all QR links at the permanent root',()=>{
   f.hash('#code=7315');assert.equal(f.state().reward,'badge');
 });
 
-test('chapter openings occur only at boundaries and can be skipped without advancing',()=>{
+test('chapter openings wait for a button at boundaries and never close on a timer',()=>{
   const f=fixture(), gate=f.ids.get('chapter-passage');
   f.click('start');assert.equal(gate.open,true);assert.match(gate.innerHTML,/Королевская грамота/);
+  f.flushTimers();assert.equal(gate.open,true);
   const started=f.state();f.click('dismiss-passage');assert.equal(gate.open,false);assert.deepEqual(f.state(),started);
   f.code('1842');assert.equal(gate.open,false);f.code('7315');assert.equal(gate.open,false);
   assert.match(f.html(),/screen is-new/);assert.match(f.html(),/Тайна раскрыта/);
   const reload=fixture('http://192.168.1.10:8080/',f.store);assert.doesNotMatch(reload.html(),/screen is-new/);
   reload.click('continue');assert.equal(reload.ids.get('chapter-passage').open,true);
   assert.match(reload.ids.get('chapter-passage').innerHTML,/Билет на Дикий Запад/);
-  reload.flushTimers();assert.equal(reload.ids.get('chapter-passage').open,false);assert.equal(reload.state().phase,'gta');
+  reload.flushTimers();assert.equal(reload.ids.get('chapter-passage').open,true);assert.equal(reload.state().phase,'gta');
+  reload.click('dismiss-passage');assert.equal(reload.ids.get('chapter-passage').open,false);
   reload.code('5029');reload.code('8961');reload.code('2437');reload.click('continue');
   assert.match(reload.ids.get('chapter-passage').innerHTML,/Волшебная почта/);
   reload.hash('#admin');assert.equal(reload.ids.get('chapter-passage').open,false);
   reload.flushTimers();assert.equal(reload.ids.get('chapter-passage').open,false);
 });
-test('reduced motion bypasses automatic chapter openings',()=>{
+test('reduced motion keeps the chapter opening readable until dismissed',()=>{
   const f=fixture('https://example.test/',new Map(),{},true);f.click('start');
-  assert.notEqual(f.ids.get('chapter-passage').open,true);assert.match(f.html(),/Затерянное королевство/);
+  assert.equal(f.ids.get('chapter-passage').open,true);f.flushTimers();assert.equal(f.ids.get('chapter-passage').open,true);
+  f.click('dismiss-passage');assert.equal(f.ids.get('chapter-passage').open,false);assert.match(f.html(),/Затерянное королевство/);
 });
 test('buildings stay on the island after reload, including the final city puzzle',()=>{
   let f=fixture();f.click('start');f.code('1842');f.code('7315');f.click('continue');

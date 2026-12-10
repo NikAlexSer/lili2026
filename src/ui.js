@@ -7,7 +7,7 @@
   const app = document.querySelector('#app');
   let selected = null, state = E.initial(), storageWorks = true, notice = null, printMode = 'qr';
   let base = '', connectionsLoaded = false, connections = [];
-  let freshReward = null, freshBuild = null, freshEnding = false, passageTimer = null;
+  let freshReward = null, freshBuild = null, freshEnding = false;
   const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const paths = {
     star: '<path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/>',
@@ -54,19 +54,15 @@
   function artwork() { return V.cover(); }
   const reducedMotion = () => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   function closePassage() {
-    if (passageTimer !== null) clearTimeout(passageTimer);
-    passageTimer = null;
     const dialog = document.querySelector('#chapter-passage');
     if (dialog?.open) dialog.close();
   }
-  function openPassage(index, preview = false) {
+  function openPassage(index) {
     closePassage();
-    if (!preview && reducedMotion()) return;
     const dialog = document.querySelector('#chapter-passage');
     if (!dialog) return;
     dialog.innerHTML = M.passage(index, icon);
     dialog.showModal();
-    if (!preview) passageTimer = setTimeout(closePassage, 1800);
   }
 
   function flashMarkup() { return notice ? `<div id="notice" role="status" class="notice ${escape(notice.kind)}">${escape(notice.message)}</div>` : '<div id="notice" role="status" class="notice"></div>'; }
@@ -195,7 +191,7 @@
     document.querySelector('#chapter-progress').innerHTML='';
     document.title='Оформление приключения';
     app.innerHTML=`<div class="design-toolbar"><div><span class="eyebrow">Атлас наших приключений</span><p>Просмотр оформления · прогресс квеста не меняется</p></div>${btn('К подготовке','play-admin','secondary')}<div class="design-tabs">${views.map(([id,label])=>`<button type="button" data-action="design-view" data-id="${id}" class="${id===viewTab?'selected':''}" aria-pressed="${id===viewTab}">${label}</button>`).join('')}</div><div class="design-effects">${effects}</div></div><div class="design-preview" inert>${content}</div>`;
-    if (new URLSearchParams(location.hash.slice(1)).get('transition')==='1' && selectedView!=='intro' && selectedView!=='ending') openPassage(transitionIndex,true);
+    if (new URLSearchParams(location.hash.slice(1)).get('transition')==='1' && selectedView!=='intro' && selectedView!=='ending') openPassage(transitionIndex);
   }
   const allCards = () => [...C.stages.slice(0,6), ...C.resources, C.stages[6]];
   function renderAdmin() {
@@ -259,7 +255,7 @@
     const control=event.target.closest('[data-action]'); if (!control) return;
     const a=control.dataset.action,id=control.dataset.id;
     if (a==='dismiss-passage') {closePassage();return;}
-    if (a==='preview-passage' && location.hash.startsWith('#design')) {openPassage(Number(id),true);return;}
+    if (a==='preview-passage' && location.hash.startsWith('#design')) {openPassage(Number(id));return;}
     if (a==='design-replay' && location.hash.startsWith('#design')) {renderDesign();return;}
     if (a==='design-view') {location.hash='design='+id;return;}
     if (a==='design') {location.hash='design=intro';return;}
