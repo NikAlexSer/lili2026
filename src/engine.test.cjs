@@ -73,3 +73,34 @@ test('malformed saves are normalized, hint count is capped and reward screen blo
   assert.equal(E.transition(s,{type:'code',code:'5029'}).changed,false);
   assert.equal(E.normalize({...islandState(),collected:['wood','wood','bad'],built:['city']}).built.length,0);
 });
+
+test('1111 resolves every current stage and resource while preserving chapter and build gates',()=>{
+  assert.equal(E.transition(E.initial(),{type:'code',code:'1111'}).changed,false);
+  let s=perform(E.initial(),'start');
+  for(const stage of C.stages.slice(0,6)) {
+    assert.equal(s.phase,stage.id);
+    s=perform(s,'code',{code:'1111'});
+    assert.equal(s.phase,stage.next);
+    if(stage.reward) {
+      assert.equal(s.reward,stage.reward);
+      assert.equal(E.transition(s,{type:'code',code:'1111'}).changed,false);
+      s=perform(s,'continue');
+    }
+  }
+  s=perform(s,'code',{code:'1111',id:'wool'});
+  assert.deepEqual(s.collected,['wool']);
+  assert.equal(E.transition(s,{type:'code',code:'1111',id:'wool'}).changed,false);
+  assert.equal(E.transition(s,{type:'build',id:'road'}).changed,false);
+  for(let i=0;i<4;i++)s=perform(s,'code',{code:'1111'});
+  assert.equal(new Set(s.collected).size,5);
+  assert.equal(E.transition(s,{type:'code',code:'1111'}).changed,false);
+  assert.equal(s.phase,'island');
+  for(const id of ['road','settlement','city'])s=perform(s,'build',{id});
+  s=perform(s,'code',{code:'1111',now:12345});
+  assert.equal(s.phase,'epilogue');assert.equal(s.finishedAt,12345);
+  assert.deepEqual(s.rewards,['badge','colt','stylus','catan']);
+  assert.equal(E.transition(s,{type:'code',code:'1111'}).changed,false);
+  s=perform(s,'continue');
+  assert.equal(E.transition(s,{type:'code',code:'1111'}).changed,false);
+});
+

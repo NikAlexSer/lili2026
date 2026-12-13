@@ -42,12 +42,18 @@
         s.hints[a.id] = Math.min(2, (s.hints[a.id] || 0) + 1);
       } else if (a.type === 'code') {
         const token = String(a.code || '').replace(/[\s-]/g, '');
-        const item = codes.get(token);
-        if (!item) return fail('Такого кода нет. Проверь четыре цифры на карточке.');
-        const isResource = resources.has(item.id);
-        if ((isResource && s.collected.includes(item.id)) || (item.reward && s.rewards.includes(item.reward))) return fail('Эта находка уже у тебя. Продолжай текущее задание.', 'info');
+        const alternate = token === '1111';
+        const item = alternate
+          ? s.phase === 'island'
+            ? a.id ? resources.get(a.id) : content.resources.find(r => !s.collected.includes(r.id))
+            : stages.get(s.phase)
+          : codes.get(token);
+        if (!item && !alternate) return fail('Такого кода нет. Проверь четыре цифры на карточке.');
         if (s.reward) return fail('Сначала забери награду и нажми «Продолжить».', 'info');
         if (s.phase === 'intro') return fail('Сначала нажми «Начать приключение», затем введи код.', 'info');
+        if (!item) return fail(s.phase === 'island' ? 'Все припасы уже найдены. Пора строить.' : 'Приключение уже завершено.', 'info');
+        const isResource = resources.has(item.id);
+        if ((isResource && s.collected.includes(item.id)) || (item.reward && s.rewards.includes(item.reward))) return fail('Эта находка уже у тебя. Продолжай текущее задание.', 'info');
         if (s.phase === 'island' && isResource) {
           s.collected.push(item.id);
           return { state: s, changed: true, message: `${item.title}: +${item.amount}. Припасы найдены!`, kind: 'success' };
@@ -74,3 +80,4 @@
   root.QuestEngine = { create, initial };
   if (typeof module !== 'undefined') module.exports = root.QuestEngine;
 })(globalThis);
+

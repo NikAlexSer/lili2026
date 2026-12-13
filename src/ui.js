@@ -306,7 +306,7 @@
     event.preventDefault();
     if (location.hash.startsWith('#design')) return;
     const input=document.querySelector('#code-input');
-    if (!applyAction({type:'code',code:input.value})) {input.focus();input.select();}
+    if (!applyAction({type:'code',code:input.value,id:selected})) {input.focus();input.select();}
   });
   document.addEventListener('click',event=>{
     if (event.target.id==='photo-stage' || event.target.id==='photo-viewer') {closePhoto();return;}
@@ -347,7 +347,14 @@
     }
     else if (a==='export') exportProgress();
     else if (a==='reset' && confirm('Сбросить '+(demo?'тестовое':'текущее')+' прохождение на этом устройстве? Это удалит найденные награды и ресурсы в этом режиме.')) {
-      state=E.initial();selected=null;notice=null;storeState();adminNotice('Прогресс на этом устройстве сброшен.','success');
+      closePhoto();closePassage();
+      const journalDialog=document.querySelector('#journal');
+      if (journalDialog?.open) journalDialog.close();
+      state=E.initial();selected=null;notice=null;
+      freshReward=null;freshBuild=null;freshEnding=false;
+      storeState();render();
+      if (location.hash==='#admin') adminNotice('Прогресс на этом устройстве сброшен.','success');
+      else window.scrollTo(0,0);
     }
   });
   document.addEventListener('change',async event=>{
@@ -378,7 +385,7 @@
       if (state.phase==='intro' && code===C.stages[0].code) {
         state=E.transition(state,{type:'start'}).state;storeState();
       }
-      render();applyAction({type:'code',code});
+      render();applyAction({type:'code',code,id:selected});
     } else render();
   }
   window.addEventListener('hashchange',route);
@@ -389,4 +396,5 @@
   });
   route();
 })();
+
 

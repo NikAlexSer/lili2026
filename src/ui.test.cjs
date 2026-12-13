@@ -291,3 +291,56 @@ test('wand discovery waits for dismissal and never consumes the following chapte
   f.click('continue');assert.equal(f.state().phase,'island');assert.equal(gate.open,true);
 });
 
+test('1111 completes the UI route, including the selected island resource and final reward',()=>{
+  let f=fixture();f.click('start');f.click('dismiss-passage');
+  for(let i=0;i<6;i++) {
+    f.code('1111');f.click('dismiss-passage');
+    if(f.state().reward){f.click('continue');f.click('dismiss-passage');}
+  }
+  assert.equal(f.state().phase,'island');
+  f.click('resource','wool');f.code('1111');
+  assert.deepEqual(f.state().collected,['wool']);
+  f.click('resource','ore');f.hash('#code=1111');
+  assert.deepEqual(f.state().collected,['wool','ore']);
+  f=fixture('http://192.168.1.10:8080/',f.store);
+  for(let i=0;i<3;i++)f.code('1111');
+  assert.equal(f.state().collected.length,5);
+  for(const id of ['road','settlement','city'])f.click('build',id);
+  f.code('1111');assert.equal(f.state().reward,'catan');f.click('continue');
+  assert.match(f.html(),/С днём рождения/);assert.equal(f.state().rewards.length,4);
+  f.click('reset');assert.equal(f.state().phase,'intro');
+  assert.deepEqual(f.state().rewards,[]);assert.deepEqual(f.state().built,[]);
+  assert.doesNotMatch(f.html(),/is-new/);
+});
+
+test('reset cancellation preserves progress; confirmation clears saved progress and open overlays',()=>{
+  const f=fixture();f.click('start');f.click('dismiss-passage');
+  f.code('1111');f.code('1111');
+  const saved=f.store.get('birthday-quest-v2');
+  f.context.confirm=()=>false;f.click('reset');
+  assert.equal(f.store.get('birthday-quest-v2'),saved);assert.equal(f.state().reward,'badge');
+  f.context.confirm=()=>true;
+  for(const id of ['journal','chapter-passage','photo-viewer'])f.ids.get(id).showModal();
+  f.click('reset');
+  for(const id of ['journal','chapter-passage','photo-viewer'])assert.equal(f.ids.get(id).open,false);
+  assert.deepEqual(f.state(),JSON.parse(JSON.stringify(f.context.QuestEngine.initial())));
+  assert.match(f.html(),/Начать приключение/);
+  assert.match(fixture('http://192.168.1.10:8080/',f.store).html(),/Начать приключение/);
+  f.click('start');assert.equal(f.state().phase,'carc');
+});
+
+test('reset keeps organizer view, isolates demo saves and stays inactive in design previews',()=>{
+  const store=new Map([['birthday-quest-base','http://192.168.1.10:8080/'],['unrelated','keep']]);
+  const live=fixture('http://192.168.1.10:8080/',store);live.click('start');live.code('1111');
+  const liveSave=store.get('birthday-quest-v2');
+  const demo=fixture('http://192.168.1.10:8080/?demo=1',store);demo.click('start');
+  demo.hash('#admin');demo.click('reset');
+  assert.equal(demo.state().phase,'intro');assert.match(demo.html(),/Подготовить приключение/);
+  assert.match(demo.ids.get('admin-notice').textContent,/сброшен/);
+  assert.equal(store.get('birthday-quest-v2'),liveSave);
+  assert.equal(store.get('birthday-quest-base'),'http://192.168.1.10:8080/');assert.equal(store.get('unrelated'),'keep');
+  live.hash('#design=island');live.click('reset');
+  assert.equal(store.get('birthday-quest-v2'),liveSave);
+});
+
+
